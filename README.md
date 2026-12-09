@@ -22,17 +22,11 @@ Project status lives in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
 ## Quick start (development)
 
-Prerequisites: Docker, Python 3.12 with [uv](https://docs.astral.sh/uv/), Node.js 22+, FFmpeg.
-On Windows, run the backend inside WSL2 (see [docs/development/windows.md](docs/development/windows.md)).
+Full step-by-step guide: [docs/development/running.md](docs/development/running.md).
 
 ```bash
-cp .env.example .env                      # then fill in the secrets
-docker compose --profile infra up -d      # PostgreSQL + Redis on loopback ports 5433 / 6380
-backend/scripts/dev.sh sync               # install backend dependencies
-backend/scripts/dev.sh migrate            # apply database migrations
-backend/scripts/dev.sh api                # API on http://localhost:8100 (docs at /api/docs)
-backend/scripts/dev.sh worker             # background job worker
-cd frontend && npm install && npm run dev # UI on http://localhost:3100
+scripts/dev-up.sh      # PostgreSQL, Redis, API (:8100), worker and web app (:3100)
+scripts/dev-down.sh    # stop
 ```
 
 Open http://localhost:3100 and create the initial owner account.
