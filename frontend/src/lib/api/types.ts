@@ -51,3 +51,11 @@ export type TranscriptWord = Schemas["WordRead"];
 export type TranscribeRequest = Schemas["TranscribeRequest"];
 export type TranscriptionAccepted = Schemas["TranscriptionAccepted"];
 export type TranscriptVersion = Schemas["VersionRead"];
+
+export type LibraryVoice = Schemas["LibraryVoice"];
+export type VoiceProfile = Schemas["VoiceProfileRead"];
+export type VoiceProfileAccepted = Schemas["VoiceProfileAccepted"];
+export type AudioPreset = Schemas["PresetRead"];
+export type AudioRenderRequest = Schemas["RenderRequest"];
+export type AudioRenderAccepted = Schemas["RenderAccepted"];
+export type AudioOperation = NonNullable<Schemas["RenderRequest"]["operations"]>[number];

@@ -30,7 +30,7 @@ shift || true
 case "$command" in
   sync) uv sync --python 3.12 --extra ml "$@" ;;
   migrate) uv run alembic upgrade head ;;
-  api) uv run uvicorn app.main:app --host 0.0.0.0 --port 8100 --reload "$@" ;;
+  api) WATCHFILES_FORCE_POLLING=true uv run uvicorn app.main:app --host 0.0.0.0 --port 8100 --reload "$@" ;;
   worker)
     uv run celery -A app.workers.celery_app worker \
       -Q tts,stt,alignment,audio,video,render,semantic,model -l INFO --concurrency 2 "$@" ;;

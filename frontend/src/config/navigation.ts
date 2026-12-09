@@ -86,8 +86,7 @@ export const NAVIGATION: NavSection[] = [
         label: "Voice Lab",
         href: "/voice-lab",
         icon: AudioLines,
-        status: "planned",
-        phase: 4,
+        status: "available",
         description: "Voice profiles and consented cloning",
       },
       {
@@ -101,8 +100,7 @@ export const NAVIGATION: NavSection[] = [
         label: "Audio Studio",
         href: "/audio",
         icon: FileAudio,
-        status: "planned",
-        phase: 4,
+        status: "available",
         description: "Non-destructive audio engineering",
       },
       {

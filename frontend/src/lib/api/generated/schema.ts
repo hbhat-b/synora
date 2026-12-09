@@ -282,6 +282,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/audio/presets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Presets */
+        get: operations["presets_api_v1_audio_presets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/render": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Render
+         * @description Non-destructive render: the source asset is never modified.
+         */
+        post: operations["render_api_v1_audio_render_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/enhance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Enhance */
+        post: operations["enhance_api_v1_audio_enhance_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/analyze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Analyze */
+        post: operations["analyze_api_v1_audio_analyze_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/jobs": {
         parameters: {
             query?: never;
@@ -837,10 +908,198 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/voices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Library
+         * @description Built-in synthetic voices of every TTS model, with the caller's favorites.
+         */
+        get: operations["list_library_api_v1_voices_get"];
+        put?: never;
+        /** Create Profile */
+        post: operations["create_profile_api_v1_voices_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voices/cloning": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cloning Status */
+        get: operations["cloning_status_api_v1_voices_cloning_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voices/favorites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Favorite */
+        post: operations["favorite_api_v1_voices_favorites_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voices/profiles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Profiles */
+        get: operations["list_profiles_api_v1_voices_profiles_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voices/profiles/{profile_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Profile */
+        get: operations["get_profile_api_v1_voices_profiles__profile_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voices/profiles/{profile_id}/reference": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** New Version */
+        post: operations["new_version_api_v1_voices_profiles__profile_id__reference_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voices/profiles/{profile_id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoke Consent */
+        post: operations["revoke_consent_api_v1_voices_profiles__profile_id__revoke_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voices/profiles/{profile_id}/favorite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Favorite Profile */
+        post: operations["favorite_profile_api_v1_voices_profiles__profile_id__favorite_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/voices/{profile_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Profile */
+        delete: operations["delete_profile_api_v1_voices__profile_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AnalyzeRequest */
+        AnalyzeRequest: {
+            /**
+             * Asset Id
+             * Format: uuid
+             */
+            asset_id: string;
+            /**
+             * Silence Threshold Db
+             * @default -40
+             */
+            silence_threshold_db: number;
+            /**
+             * Min Silence Seconds
+             * @default 0.5
+             */
+            min_silence_seconds: number;
+        };
+        /** Append */
+        Append: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "append";
+            /**
+             * Asset Id
+             * Format: uuid
+             */
+            asset_id: string;
+        };
         /** AssetRead */
         AssetRead: {
             /**
@@ -883,6 +1142,67 @@ export interface components {
             /** Original Filename */
             original_filename?: string | null;
         };
+        /** BackgroundMusic */
+        BackgroundMusic: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "background_music";
+            /**
+             * Asset Id
+             * Format: uuid
+             */
+            asset_id: string;
+            /**
+             * Volume Db
+             * @default -18
+             */
+            volume_db: number;
+            /**
+             * Ducking
+             * @default true
+             */
+            ducking: boolean;
+            /**
+             * Duck Ratio
+             * @default 6
+             */
+            duck_ratio: number;
+        };
+        /** Body_create_profile_api_v1_voices_post */
+        Body_create_profile_api_v1_voices_post: {
+            /**
+             * Reference
+             * Format: binary
+             */
+            reference: string;
+            /** Name */
+            name: string;
+            /** Language */
+            language: string;
+            /**
+             * Provider Id
+             * @default maya2-native
+             */
+            provider_id: string;
+            /**
+             * Reference Transcript
+             * @default
+             */
+            reference_transcript: string;
+            /** Consent Confirmed */
+            consent_confirmed: boolean;
+            /** Speaker Name */
+            speaker_name: string;
+            /**
+             * Consent Scope
+             * @default workspace
+             */
+            consent_scope: string;
+            /** Project Id */
+            project_id?: string | null;
+        };
         /** Body_import_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__import_post */
         Body_import_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__import_post: {
             /**
@@ -890,6 +1210,28 @@ export interface components {
              * Format: binary
              */
             file: string;
+        };
+        /** Body_new_version_api_v1_voices_profiles__profile_id__reference_post */
+        Body_new_version_api_v1_voices_profiles__profile_id__reference_post: {
+            /**
+             * Reference
+             * Format: binary
+             */
+            reference: string;
+            /**
+             * Reference Transcript
+             * @default
+             */
+            reference_transcript: string;
+            /** Consent Confirmed */
+            consent_confirmed: boolean;
+            /** Speaker Name */
+            speaker_name: string;
+            /**
+             * Consent Scope
+             * @default workspace
+             */
+            consent_scope: string;
         };
         /** Body_upload_api_v1_assets_upload_post */
         Body_upload_api_v1_assets_upload_post: {
@@ -900,6 +1242,37 @@ export interface components {
             file: string;
             /** Project Id */
             project_id?: string | null;
+        };
+        /** BreathAttenuation */
+        BreathAttenuation: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "breath_attenuation";
+            /**
+             * Reduction Db
+             * @default 8
+             */
+            reduction_db: number;
+            /**
+             * Threshold Db
+             * @default -38
+             */
+            threshold_db: number;
+        };
+        /** Channels */
+        Channels: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "channels";
+            /**
+             * Count
+             * @enum {integer}
+             */
+            count: 1 | 2;
         };
         /** ComponentStatus */
         ComponentStatus: {
@@ -912,6 +1285,62 @@ export interface components {
              * @default
              */
             detail: string;
+        };
+        /** Compress */
+        Compress: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "compress";
+            /**
+             * Threshold Db
+             * @default -20
+             */
+            threshold_db: number;
+            /**
+             * Ratio
+             * @default 2.5
+             */
+            ratio: number;
+            /**
+             * Attack Ms
+             * @default 15
+             */
+            attack_ms: number;
+            /**
+             * Release Ms
+             * @default 200
+             */
+            release_ms: number;
+            /**
+             * Makeup Db
+             * @default 0
+             */
+            makeup_db: number;
+        };
+        /** ConsentRead */
+        ConsentRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Consented At
+             * Format: date-time
+             */
+            consented_at: string;
+            /** Scope */
+            scope: string;
+            /** Speaker Name */
+            speaker_name: string;
+            /** Statement */
+            statement: string;
+            /** Revoked At */
+            revoked_at: string | null;
+            /** Reference Asset Id */
+            reference_asset_id: string | null;
         };
         /** CurrentUser */
         CurrentUser: {
@@ -929,6 +1358,32 @@ export interface components {
             permissions: string[];
             /** Auth Method */
             auth_method: string;
+        };
+        /** Cut */
+        Cut: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "cut";
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+        };
+        /** Denoise */
+        Denoise: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "denoise";
+            /**
+             * Strength
+             * @default light
+             * @enum {string}
+             */
+            strength: "light" | "medium" | "strong";
         };
         /** DictionaryCreate */
         DictionaryCreate: {
@@ -1094,6 +1549,47 @@ export interface components {
             /** Enabled */
             enabled?: boolean | null;
         };
+        /** EqBand */
+        EqBand: {
+            /** Frequency */
+            frequency: number;
+            /** Gain Db */
+            gain_db: number;
+            /**
+             * Q
+             * @default 1
+             */
+            q: number;
+        };
+        /** Equalizer */
+        Equalizer: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "equalizer";
+            /** Bands */
+            bands: components["schemas"]["EqBand"][];
+        };
+        /** Fade */
+        Fade: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "fade_in" | "fade_out";
+            /** Seconds */
+            seconds: number;
+        };
+        /** FavoriteToggle */
+        FavoriteToggle: {
+            /** Provider Id */
+            provider_id: string;
+            /** Voice Id */
+            voice_id: string;
+            /** Favorite */
+            favorite: boolean;
+        };
         /** FolderCreate */
         FolderCreate: {
             /** Name */
@@ -1117,6 +1613,16 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+        };
+        /** Gain */
+        Gain: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "gain";
+            /** Db */
+            db: number;
         };
         /** GenerateRequest */
         GenerateRequest: {
@@ -1212,6 +1718,16 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** HighPass */
+        HighPass: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "highpass";
+            /** Frequency */
+            frequency: number;
+        };
         /** ImportResult */
         ImportResult: {
             /** Created */
@@ -1306,6 +1822,29 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** LibraryVoice */
+        LibraryVoice: {
+            /** Provider Id */
+            provider_id: string;
+            /** Provider Name */
+            provider_name: string;
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Languages */
+            languages: string[];
+            /** Gender */
+            gender: string | null;
+            /** Description */
+            description: string;
+            /** Synthetic */
+            synthetic: boolean;
+            /** Available */
+            available: boolean;
+            /** Favorite */
+            favorite: boolean;
+        };
         /** LoginRequest */
         LoginRequest: {
             /**
@@ -1379,6 +1918,24 @@ export interface components {
             /** Project Id */
             project_id?: string | null;
         };
+        /** Normalize */
+        Normalize: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "normalize";
+            /**
+             * Target Lufs
+             * @default -18
+             */
+            target_lufs: number;
+            /**
+             * True Peak Db
+             * @default -1.5
+             */
+            true_peak_db: number;
+        };
         /** Page[AssetRead] */
         Page_AssetRead_: {
             /** Items */
@@ -1443,6 +2000,17 @@ export interface components {
              * @default 800
              */
             paragraph_ms: number;
+        };
+        /** PresetRead */
+        PresetRead: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Operations */
+            operations: (components["schemas"]["Trim"] | components["schemas"]["Cut"] | components["schemas"]["Fade"] | components["schemas"]["Gain"] | components["schemas"]["HighPass"] | components["schemas"]["Equalizer"] | components["schemas"]["Denoise"] | components["schemas"]["BreathAttenuation"] | components["schemas"]["Compress"] | components["schemas"]["Speed"] | components["schemas"]["SilenceRemoval"] | components["schemas"]["Normalize"] | components["schemas"]["Resample"] | components["schemas"]["Channels"] | components["schemas"]["BackgroundMusic"] | components["schemas"]["Append"])[];
         };
         /** PreviewRequest */
         PreviewRequest: {
@@ -1556,6 +2124,40 @@ export interface components {
             /** Workspace Name */
             workspace_name: string;
         };
+        /** RenderAccepted */
+        RenderAccepted: {
+            job: components["schemas"]["JobRead"];
+        };
+        /** RenderRequest */
+        RenderRequest: {
+            /**
+             * Asset Id
+             * Format: uuid
+             */
+            asset_id: string;
+            /** Operations */
+            operations?: (components["schemas"]["Trim"] | components["schemas"]["Cut"] | components["schemas"]["Fade"] | components["schemas"]["Gain"] | components["schemas"]["HighPass"] | components["schemas"]["Equalizer"] | components["schemas"]["Denoise"] | components["schemas"]["BreathAttenuation"] | components["schemas"]["Compress"] | components["schemas"]["Speed"] | components["schemas"]["SilenceRemoval"] | components["schemas"]["Normalize"] | components["schemas"]["Resample"] | components["schemas"]["Channels"] | components["schemas"]["BackgroundMusic"] | components["schemas"]["Append"])[];
+            /** Preset */
+            preset?: string | null;
+            /**
+             * Format
+             * @default wav
+             * @enum {string}
+             */
+            format: "wav" | "mp3";
+            /**
+             * Preview
+             * @default false
+             */
+            preview: boolean;
+            /** Project Id */
+            project_id?: string | null;
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+        };
         /** ReplacementRead */
         ReplacementRead: {
             /** Display Start */
@@ -1574,6 +2176,32 @@ export interface components {
             phonetic: string | null;
             /** Rule Id */
             rule_id: string | null;
+        };
+        /** Resample */
+        Resample: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "resample";
+            /**
+             * Sample Rate
+             * @enum {integer}
+             */
+            sample_rate: 16000 | 22050 | 24000 | 32000 | 44100 | 48000;
+        };
+        /** RevokeRequest */
+        RevokeRequest: {
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Delete Reference
+             * @default false
+             */
+            delete_reference: boolean;
         };
         /** STTModelRead */
         STTModelRead: {
@@ -1666,12 +2294,45 @@ export interface components {
             /** Registration Open */
             registration_open: boolean;
         };
+        /** SilenceRemoval */
+        SilenceRemoval: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "silence_removal";
+            /**
+             * Threshold Db
+             * @default -45
+             */
+            threshold_db: number;
+            /**
+             * Min Silence Seconds
+             * @default 0.6
+             */
+            min_silence_seconds: number;
+            /**
+             * Keep Seconds
+             * @default 0.25
+             */
+            keep_seconds: number;
+        };
         /** SpeakerRename */
         SpeakerRename: {
             /** Speaker */
             speaker: string;
             /** Name */
             name: string;
+        };
+        /** Speed */
+        Speed: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "speed";
+            /** Factor */
+            factor: number;
         };
         /** TTSModelRead */
         TTSModelRead: {
@@ -1833,6 +2494,18 @@ export interface components {
             /** Segments */
             segments?: components["schemas"]["TranscriptSegmentRead"][];
         };
+        /** Trim */
+        Trim: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "trim";
+            /** Start */
+            start: number;
+            /** End */
+            end?: number | null;
+        };
         /** UsageSummary */
         UsageSummary: {
             /** Storage Bytes */
@@ -1880,6 +2553,58 @@ export interface components {
             created_at: string;
             /** Author Id */
             author_id: string | null;
+        };
+        /** VoiceProfileAccepted */
+        VoiceProfileAccepted: {
+            profile: components["schemas"]["VoiceProfileRead"];
+            job: components["schemas"]["JobRead"];
+        };
+        /** VoiceProfileRead */
+        VoiceProfileRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Provider Id */
+            provider_id: string;
+            /** Language */
+            language: string;
+            /** Version */
+            version: number;
+            /** Project Id */
+            project_id: string | null;
+            /** Reference Asset Id */
+            reference_asset_id: string | null;
+            /** Reference Transcript */
+            reference_transcript: string;
+            /** Quality Report */
+            quality_report: {
+                [key: string]: unknown;
+            };
+            /** Provider Voice Name */
+            provider_voice_name: string | null;
+            /** Is Favorite */
+            is_favorite: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /**
+             * Consent Active
+             * @default false
+             */
+            consent_active: boolean;
+            /** Consents */
+            consents?: components["schemas"]["ConsentRead"][];
         };
         /** VoiceRead */
         VoiceRead: {
@@ -2572,6 +3297,125 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    presets_api_v1_audio_presets_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PresetRead"][];
+                };
+            };
+        };
+    };
+    render_api_v1_audio_render_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenderRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RenderAccepted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    enhance_api_v1_audio_enhance_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenderRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RenderAccepted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    analyze_api_v1_audio_analyze_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobRead"];
                 };
             };
             /** @description Validation Error */
@@ -3703,6 +4547,293 @@ export interface operations {
                 content: {
                     "application/json": unknown;
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_library_api_v1_voices_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryVoice"][];
+                };
+            };
+        };
+    };
+    create_profile_api_v1_voices_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_create_profile_api_v1_voices_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceProfileAccepted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cloning_status_api_v1_voices_cloning_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string | null;
+                    };
+                };
+            };
+        };
+    };
+    favorite_api_v1_voices_favorites_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FavoriteToggle"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_profiles_api_v1_voices_profiles_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceProfileRead"][];
+                };
+            };
+        };
+    };
+    get_profile_api_v1_voices_profiles__profile_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceProfileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    new_version_api_v1_voices_profiles__profile_id__reference_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_new_version_api_v1_voices_profiles__profile_id__reference_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceProfileAccepted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_consent_api_v1_voices_profiles__profile_id__revoke_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevokeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceProfileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    favorite_profile_api_v1_voices_profiles__profile_id__favorite_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceProfileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_profile_api_v1_voices__profile_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

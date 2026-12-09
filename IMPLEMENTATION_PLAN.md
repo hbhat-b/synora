@@ -75,9 +75,23 @@ executed and passing) · **Blocked**. "Real-model verified" is tracked separatel
 | Batch transcription (multiple files) | Planned |
 | Speech to Text studio (seek by word, edit, versions, exports) | Tested (Playwright, real model) |
 
-## Phases 4–9
-Voice Lab, Audio Studio, Video Studio, Intelligent Sync, advanced editing, developer tools and
-hardening: **Planned**. Details are added as each phase starts.
+## Phase 4 — Voice Lab and Audio Studio
+| Item | Status |
+|---|---|
+| Voice library (all models), filters, favorites, previews | Tested (API + Playwright) |
+| Voice profiles with mandatory consent records, scope, versions | Tested |
+| Reference upload and microphone recording (client-side WAV encoding) | Implemented — recording requires a browser microphone |
+| Reference quality analysis (duration, rate, clipping, noise, silence, Whisper transcript check) | Tested |
+| Consent revocation blocks generation (checked before model availability and at execution) | Tested |
+| Voice cloning generation via Maya runtime | Blocked locally — no NVIDIA GPU; runtime integration implemented |
+| Non-destructive audio operations (16 types) and two-pass loudness normalization | Tested with real FFmpeg renders |
+| Enhancement presets (5, documented operations only) | Tested |
+| Loudness and silence analysis | Tested |
+| Background music with ducking, append/merge, WAV/MP3 export, original preserved | Tested |
+| Audio Studio UI (operation editor, presets, A/B, measurements, export) | Tested (Playwright) |
+
+## Phases 5–9
+Video Studio, Intelligent Sync, advanced editing, developer tools and hardening: **Planned**.
 
 ## Known limitations
 - No GPU locally: Maya 2 and WhisperX GPU paths cannot be verified on this machine.
