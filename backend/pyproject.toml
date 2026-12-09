@@ -97,7 +97,7 @@ exclude = ["app/db/migrations/"]
 module = [
   "kokoro.*", "faster_whisper.*", "sentence_transformers.*", "scenedetect.*",
   "cv2.*", "librosa.*", "scipy.*", "soundfile.*", "pyloudnorm.*", "celery.*",
-  "torch.*", "kombu.*", "botocore.*",
+  "torch.*", "kombu.*", "botocore.*", "ctranslate2.*", "whisperx.*",
 ]
 ignore_missing_imports = true
 

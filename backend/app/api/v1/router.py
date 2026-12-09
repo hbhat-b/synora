@@ -10,10 +10,11 @@ from app.api.v1.routes import (
     models,
     projects,
     pronunciations,
+    stt,
     tts,
     usage,
 )
 
 api_router = APIRouter()
-for module in (health, auth, projects, assets, jobs, usage, models, tts, pronunciations):
+for module in (health, auth, projects, assets, jobs, usage, models, tts, pronunciations, stt):
     api_router.include_router(module.router)
