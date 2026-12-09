@@ -43,3 +43,11 @@ export type LexiconEntry = Schemas["EntryRead"];
 export type NormalizationPreview = Schemas["NormalizationPreview"];
 export type ImportResult = Schemas["ImportResult"];
 export type ModelInfo = Schemas["ModelRead"];
+
+export type STTModel = Schemas["STTModelRead"];
+export type Transcription = Schemas["TranscriptionRead"];
+export type TranscriptSegment = Schemas["TranscriptSegmentRead"];
+export type TranscriptWord = Schemas["WordRead"];
+export type TranscribeRequest = Schemas["TranscribeRequest"];
+export type TranscriptionAccepted = Schemas["TranscriptionAccepted"];
+export type TranscriptVersion = Schemas["VersionRead"];

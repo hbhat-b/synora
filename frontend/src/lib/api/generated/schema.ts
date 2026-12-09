@@ -683,6 +683,160 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/stt/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stt Models */
+        get: operations["stt_models_api_v1_stt_models_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stt/transcribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Transcribe */
+        post: operations["transcribe_api_v1_stt_transcribe_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stt/transcriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Transcriptions */
+        get: operations["list_transcriptions_api_v1_stt_transcriptions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stt/transcriptions/{transcription_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Transcription */
+        get: operations["get_transcription_api_v1_stt_transcriptions__transcription_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Edit Transcription */
+        patch: operations["edit_transcription_api_v1_stt_transcriptions__transcription_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/stt/transcriptions/{transcription_id}/replace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Replace Text */
+        post: operations["replace_text_api_v1_stt_transcriptions__transcription_id__replace_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stt/transcriptions/{transcription_id}/speakers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rename Speaker */
+        post: operations["rename_speaker_api_v1_stt_transcriptions__transcription_id__speakers_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stt/transcriptions/{transcription_id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Versions */
+        get: operations["list_versions_api_v1_stt_transcriptions__transcription_id__versions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stt/transcriptions/{transcription_id}/versions/{version}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore */
+        post: operations["restore_api_v1_stt_transcriptions__transcription_id__versions__version__restore_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stt/transcriptions/{transcription_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export */
+        get: operations["export_api_v1_stt_transcriptions__transcription_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1421,6 +1575,54 @@ export interface components {
             /** Rule Id */
             rule_id: string | null;
         };
+        /** STTModelRead */
+        STTModelRead: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Model Version */
+            model_version: string;
+            /** Available */
+            available: boolean;
+            /** Unavailable Reason */
+            unavailable_reason: string | null;
+            /** Device */
+            device: string;
+            /** Compute Type */
+            compute_type: string;
+            /** Capabilities */
+            capabilities: string[];
+        };
+        /** SearchReplace */
+        SearchReplace: {
+            /** Find */
+            find: string;
+            /** Replace */
+            replace: string;
+            /**
+             * Case Sensitive
+             * @default false
+             */
+            case_sensitive: boolean;
+            /**
+             * Whole Word
+             * @default true
+             */
+            whole_word: boolean;
+        };
+        /** SegmentEdit */
+        SegmentEdit: {
+            /**
+             * Segment Id
+             * Format: uuid
+             */
+            segment_id: string;
+            /** Text */
+            text?: string | null;
+            /** Speaker */
+            speaker?: string | null;
+        };
         /** SegmentRead */
         SegmentRead: {
             /** Position */
@@ -1464,6 +1666,13 @@ export interface components {
             /** Registration Open */
             registration_open: boolean;
         };
+        /** SpeakerRename */
+        SpeakerRename: {
+            /** Speaker */
+            speaker: string;
+            /** Name */
+            name: string;
+        };
         /** TTSModelRead */
         TTSModelRead: {
             /** Id */
@@ -1492,6 +1701,137 @@ export interface components {
             max_segment_chars: number;
             /** Expressive Tags */
             expressive_tags: string[];
+        };
+        /** TranscribeRequest */
+        TranscribeRequest: {
+            /**
+             * Asset Id
+             * Format: uuid
+             */
+            asset_id: string;
+            /**
+             * Model Id
+             * @default faster-whisper-small
+             */
+            model_id: string;
+            /** Language */
+            language?: string | null;
+            /**
+             * Word Timestamps
+             * @default true
+             */
+            word_timestamps: boolean;
+            /**
+             * Vad Filter
+             * @default true
+             */
+            vad_filter: boolean;
+            /**
+             * Use Lexicon Terms
+             * @default true
+             */
+            use_lexicon_terms: boolean;
+            /** Project Id */
+            project_id?: string | null;
+            /**
+             * Align
+             * @default true
+             */
+            align: boolean;
+        };
+        /** TranscriptEdit */
+        TranscriptEdit: {
+            /** Edits */
+            edits: components["schemas"]["SegmentEdit"][];
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /** TranscriptSegmentRead */
+        TranscriptSegmentRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Position */
+            position: number;
+            /** Start Seconds */
+            start_seconds: number;
+            /** End Seconds */
+            end_seconds: number;
+            /** Text */
+            text: string;
+            /** Speaker */
+            speaker: string | null;
+            /** Average Log Probability */
+            average_log_probability: number | null;
+            /** No Speech Probability */
+            no_speech_probability: number | null;
+            /** Words */
+            words?: components["schemas"]["WordRead"][];
+        };
+        /** TranscriptionAccepted */
+        TranscriptionAccepted: {
+            transcription: components["schemas"]["TranscriptionRead"];
+            job: components["schemas"]["JobRead"];
+        };
+        /** TranscriptionRead */
+        TranscriptionRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Project Id */
+            project_id: string | null;
+            /**
+             * Asset Id
+             * Format: uuid
+             */
+            asset_id: string;
+            /** Provider Id */
+            provider_id: string;
+            /** Model Version */
+            model_version: string;
+            /** Language */
+            language: string | null;
+            /** Language Probability */
+            language_probability: number | null;
+            /** Requested Language */
+            requested_language: string | null;
+            /** Timestamp Precision */
+            timestamp_precision: string;
+            /** Alignment Note */
+            alignment_note: string;
+            /** Diarized */
+            diarized: boolean;
+            /** Speakers */
+            speakers: {
+                [key: string]: string;
+            };
+            /** Status */
+            status: string;
+            /** Current Version */
+            current_version: number;
+            /** Duration Seconds */
+            duration_seconds: number | null;
+            /** Inference Seconds */
+            inference_seconds: number | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Segments */
+            segments?: components["schemas"]["TranscriptSegmentRead"][];
         };
         /** UsageSummary */
         UsageSummary: {
@@ -1527,6 +1867,20 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /** VersionRead */
+        VersionRead: {
+            /** Version */
+            version: number;
+            /** Note */
+            note: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Author Id */
+            author_id: string | null;
+        };
         /** VoiceRead */
         VoiceRead: {
             /** Id */
@@ -1541,6 +1895,19 @@ export interface components {
             description: string;
             /** Synthetic */
             synthetic: boolean;
+        };
+        /** WordRead */
+        WordRead: {
+            /** Word */
+            word: string;
+            /** Start Seconds */
+            start_seconds: number;
+            /** End Seconds */
+            end_seconds: number;
+            /** Probability */
+            probability: number | null;
+            /** Aligned */
+            aligned: boolean;
         };
         /** WorkspaceSummary */
         WorkspaceSummary: {
@@ -3016,6 +3383,325 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NormalizationPreview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    stt_models_api_v1_stt_models_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["STTModelRead"][];
+                };
+            };
+        };
+    };
+    transcribe_api_v1_stt_transcribe_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranscribeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptionAccepted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_transcriptions_api_v1_stt_transcriptions_get: {
+        parameters: {
+            query?: {
+                project_id?: string | null;
+                asset_id?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptionRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_transcription_api_v1_stt_transcriptions__transcription_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transcription_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_transcription_api_v1_stt_transcriptions__transcription_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transcription_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TranscriptEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    replace_text_api_v1_stt_transcriptions__transcription_id__replace_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transcription_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchReplace"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rename_speaker_api_v1_stt_transcriptions__transcription_id__speakers_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transcription_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpeakerRename"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_versions_api_v1_stt_transcriptions__transcription_id__versions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transcription_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_api_v1_stt_transcriptions__transcription_id__versions__version__restore_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transcription_id: string;
+                version: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_api_v1_stt_transcriptions__transcription_id__export_get: {
+        parameters: {
+            query?: {
+                format?: "txt" | "json" | "csv" | "srt" | "vtt";
+            };
+            header?: never;
+            path: {
+                transcription_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */

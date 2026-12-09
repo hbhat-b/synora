@@ -60,9 +60,24 @@ executed and passing) · **Blocked**. "Real-model verified" is tracked separatel
 | Pronunciation Studio and Model Manager pages | Verified in browser |
 | Streaming playback endpoint (`/tts/stream`) | Planned — Kokoro is segment-based; Maya streaming requires the GPU runtime |
 
-## Phases 3–9
-Speech-to-text, Voice Lab, Audio Studio, Video Studio, Intelligent Sync, advanced editing,
-developer tools and hardening: **Planned**. Details are added as each phase starts.
+## Phase 3 — Speech-to-text
+| Item | Status |
+|---|---|
+| faster-whisper provider (CPU int8 / GPU fp16), installed via Model Manager job | Tested — real inference |
+| Audio extraction from audio and video (FFmpeg, 16 kHz mono) | Tested (video integration test) |
+| Language detection, manual language, VAD, word + segment timestamps, real progress | Tested |
+| Lexicon-term hotwords for custom terminology | Tested — TTS→STT round trip reproduced "Dhimath", "Dataraft", "UPI" |
+| Transcript editing, search/replace, speakers, versions, restore | Tested |
+| TXT / JSON / CSV / SRT / VTT exports | Tested |
+| WhisperX forced alignment runtime + client with disclosed fallback | Implemented — runtime not deployed locally |
+| Speaker diarization (pyannote) | Blocked — optional gated models not installed; UI states this |
+| Real-time microphone transcription | Planned |
+| Batch transcription (multiple files) | Planned |
+| Speech to Text studio (seek by word, edit, versions, exports) | Tested (Playwright, real model) |
+
+## Phases 4–9
+Voice Lab, Audio Studio, Video Studio, Intelligent Sync, advanced editing, developer tools and
+hardening: **Planned**. Details are added as each phase starts.
 
 ## Known limitations
 - No GPU locally: Maya 2 and WhisperX GPU paths cannot be verified on this machine.

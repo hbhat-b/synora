@@ -79,8 +79,7 @@ export const NAVIGATION: NavSection[] = [
         label: "Speech to Text",
         href: "/listen",
         icon: Mic,
-        status: "planned",
-        phase: 3,
+        status: "available",
         description: "Synora Listen — timestamped transcription",
       },
       {
