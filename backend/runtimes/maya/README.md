@@ -21,6 +21,10 @@ SYNORA_MAYA_RUNTIME_TOKEN=<same value as the runtime's SYNORA_RUNTIME_TOKEN>
 For a privately hosted remote GPU server, expose the runtime only through TLS (reverse proxy) and
 keep the token secret. The runtime rejects requests without the bearer token.
 
+## Cloud deployment
+Step-by-step guides with scripts: `docs/deployment/maya-gpu-aws.md` and
+`docs/deployment/maya-gpu-azure.md` (scripts in `infrastructure/deployment/maya/`).
+
 ## API
 | Method | Path | Purpose |
 |---|---|---|
