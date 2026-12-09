@@ -90,8 +90,23 @@ executed and passing) · **Blocked**. "Real-model verified" is tracked separatel
 | Background music with ducking, append/merge, WAV/MP3 export, original preserved | Tested |
 | Audio Studio UI (operation editor, presets, A/B, measurements, export) | Tested (Playwright) |
 
-## Phases 5–9
-Video Studio, Intelligent Sync, advanced editing, developer tools and hardening: **Planned**.
+## Phase 5 — Video Studio and Captions
+| Item | Status |
+|---|---|
+| Timeline document (EDL) with 8 track kinds, validation, workspace-checked references | Tested |
+| Optimistic-concurrency saves, autosave, versions, restore | Tested |
+| Render graph: aspect-preserving scale/pad (no cropping), gaps, holds, overlays, burned captions, mix | Tested (unit + real renders) |
+| Original / 1080p / 720p / custom presets, previews, output validation | Tested |
+| Audio replacement workflow (mute original, add narration, export MP4) | Tested (API + Playwright) |
+| Video Studio UI: timeline, mute/solo, drag, split, reorder, inspector, undo/redo, autosave | Tested (Playwright) |
+| Subtitle tracks: generate from transcripts or narration display text, import SRT/VTT | Tested |
+| Cue editing, overlap/reading-speed validation, style, SRT/VTT/ASS export | Tested |
+| Removal of embedded subtitle streams without re-encoding | Tested |
+| Subtitle Studio UI | Tested (Playwright) |
+| Hardcoded (burned-in) subtitle removal | Planned — phase 7 |
+
+## Phases 6–9
+Intelligent Sync, advanced editing, developer tools and hardening: **Planned**.
 
 ## Known limitations
 - No GPU locally: Maya 2 and WhisperX GPU paths cannot be verified on this machine.
