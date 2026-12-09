@@ -99,13 +99,18 @@ def test_graph_fills_gaps_holds_frames_and_preserves_aspect() -> None:
     assert "color=c=black:s=1280x720:r=25.0:d=1.500" in graph.filter_complex
     assert "force_original_aspect_ratio=decrease,pad=1280:720" in graph.filter_complex
     assert "crop" not in graph.filter_complex
-    assert graph.inputs == [Path("/media/video.mp4"), Path("/media/narration.wav")]
+    video_inputs = [i for i in graph.inputs if i.path == Path("/media/video.mp4")]
+    assert [i.options for i in video_inputs] == [
+        ("-ss", "0.000", "-t", "4.000"),
+        ("-ss", "6.000", "-t", "2.000"),
+    ]
+    assert "trim=start" not in graph.filter_complex
 
 
 def test_muted_tracks_are_excluded_and_narration_is_delayed() -> None:
     graph = build_render_graph(_document(), SOURCES, 1280, 720)
     assert "adelay=500:all=1" in graph.filter_complex
-    assert graph.filter_complex.count("atrim=start=") == 1
+    assert graph.filter_complex.count("asetpts=PTS-STARTPTS,aresample") == 1
     assert "apad,atrim=end=9.000" in graph.filter_complex
 
 

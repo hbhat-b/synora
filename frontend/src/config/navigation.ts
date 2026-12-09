@@ -114,8 +114,7 @@ export const NAVIGATION: NavSection[] = [
         label: "Intelligent Sync",
         href: "/sync",
         icon: Workflow,
-        status: "planned",
-        phase: 6,
+        status: "available",
         description: "Scene-aware narration mapping",
       },
       {

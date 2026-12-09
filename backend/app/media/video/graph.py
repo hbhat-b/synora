@@ -25,9 +25,15 @@ class SourceMedia:
     has_video: bool
 
 
+@dataclass(frozen=True)
+class InputSpec:
+    path: Path
+    options: tuple[str, ...] = ()
+
+
 @dataclass
 class RenderGraph:
-    inputs: list[Path]
+    inputs: list[InputSpec]
     filter_complex: str
     video_label: str
     audio_label: str
@@ -59,7 +65,7 @@ class _Builder:
         self.width = width
         self.height = height
         self.fps = document.fps
-        self.inputs: list[Path] = []
+        self.inputs: list[InputSpec] = []
         self.index: dict[Path, int] = {}
         self.steps: list[str] = []
         self.aux: dict[str, str] = {}
@@ -70,11 +76,23 @@ class _Builder:
         return f"[{prefix}{self.counter}]"
 
     def input_for(self, asset_id: str) -> int:
+        """Shared input for still images."""
         path = self.sources[asset_id].path
         if path not in self.index:
             self.index[path] = len(self.inputs)
-            self.inputs.append(path)
+            self.inputs.append(InputSpec(path))
         return self.index[path]
+
+    def clip_input(self, clip: MediaClip) -> int:
+        """A dedicated, pre-seeked input per media clip; avoids buffering one stream many times."""
+        length = clip.source_end - clip.source_start
+        self.inputs.append(
+            InputSpec(
+                self.sources[str(clip.asset_id)].path,
+                ("-ss", _t(clip.source_start), "-t", _t(length)),
+            )
+        )
+        return len(self.inputs) - 1
 
     def black(self, seconds: float) -> str:
         out = self.label("gap")
@@ -95,7 +113,7 @@ class _Builder:
         for clip in clips:
             if clip.timeline_start > cursor + 1e-3:
                 parts.append(self.black(clip.timeline_start - cursor))
-            index = self.input_for(str(clip.asset_id))
+            index = self.clip_input(clip)
             out = self.label("v")
             hold = (
                 f",tpad=stop_mode=clone:stop_duration={_t(clip.hold_seconds)}"
@@ -103,8 +121,7 @@ class _Builder:
                 else ""
             )
             self.steps.append(
-                f"[{index}:v]trim=start={_t(clip.source_start)}:end={_t(clip.source_end)},"
-                f"setpts=PTS-STARTPTS,fps={self.fps},scale={self.width}:{self.height}:"
+                f"[{index}:v]setpts=PTS-STARTPTS,fps={self.fps},scale={self.width}:{self.height}:"
                 f"force_original_aspect_ratio=decrease,pad={self.width}:{self.height}:"
                 f"(ow-iw)/2:(oh-ih)/2:color=black,setsar=1,format=yuv420p{hold}{out}"
             )
@@ -178,13 +195,12 @@ class _Builder:
                     or not self.sources[str(clip.asset_id)].has_audio
                 ):
                     continue
-                index = self.input_for(str(clip.asset_id))
+                index = self.clip_input(clip)
                 out = self.label("a")
                 hold = f",apad=pad_dur={_t(clip.hold_seconds)}" if clip.hold_seconds else ""
                 delay = round(clip.timeline_start * 1000)
                 self.steps.append(
-                    f"[{index}:a]atrim=start={_t(clip.source_start)}:end={_t(clip.source_end)},"
-                    f"asetpts=PTS-STARTPTS,aresample={AUDIO_RATE},aformat=channel_layouts=stereo,"
+                    f"[{index}:a]asetpts=PTS-STARTPTS,aresample={AUDIO_RATE},aformat=channel_layouts=stereo,"
                     f"volume={round(clip.volume * track.volume, 4)}{hold},adelay={delay}:all=1{out}"
                 )
                 parts.append(out)

@@ -69,3 +69,8 @@ export type MediaClip = Schemas["MediaClip"];
 export type SubtitleTrack = Schemas["SubtitleTrackRead"];
 export type SubtitleCue = Schemas["CueRead"];
 export type SubtitleStyle = Schemas["SubtitleStyle"];
+
+export type SyncPlan = Schemas["SyncPlanRead"];
+export type NarrationMapping = Schemas["MappingRead"];
+export type VideoScene = Schemas["SceneRead"];
+export type MapNarrationRequest = Schemas["MapNarrationRequest"];

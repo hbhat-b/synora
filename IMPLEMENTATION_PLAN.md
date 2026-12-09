@@ -105,8 +105,21 @@ executed and passing) · **Blocked**. "Real-model verified" is tracked separatel
 | Subtitle Studio UI | Tested (Playwright) |
 | Hardcoded (burned-in) subtitle removal | Planned — phase 7 |
 
-## Phases 6–9
-Intelligent Sync, advanced editing, developer tools and hardening: **Planned**.
+## Phase 6 — Intelligent Sync
+| Item | Status |
+|---|---|
+| Media inspection and scene detection (PySceneDetect, screen-recording thresholds, motion, thumbnails) | Tested |
+| Original and replacement narration transcription | Tested (real Whisper) |
+| Semantic matching (multilingual MiniLM) with order-preserving DP, temporal prior and anchors | Tested (unit + real models) |
+| Explainable confidence, ambiguity flags, temporal-only fallback when evidence is missing | Tested |
+| Timing plan with freeze-frame holds; video content never removed | Tested |
+| Mapping editor: manual narration ranges, locks, approval gate | Tested (API) |
+| Approved plan → timeline → validated render | Tested (real render) |
+| Visual scene understanding (vision-language model) | Planned — phase 7, optional |
+
+## Phases 7–9
+Advanced editing (burned-in subtitle removal, region corrections), developer tools and
+hardening: **Planned**.
 
 ## Known limitations
 - No GPU locally: Maya 2 and WhisperX GPU paths cannot be verified on this machine.

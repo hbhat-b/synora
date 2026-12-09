@@ -88,8 +88,8 @@ def render_video(reporter: JobReporter, job: Job) -> dict[str, Any]:
     preview = bool(params.get("preview"))
     output = work / "render.mp4"
     args: list[str | Path] = []
-    for path in graph.inputs:
-        args += ["-i", path]
+    for source in graph.inputs:
+        args += [*source.options, "-i", source.path]
     args += [
         "-filter_complex",
         graph.filter_complex,

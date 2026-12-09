@@ -1290,6 +1290,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/video/analyze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Analyze */
+        post: operations["analyze_api_v1_video_analyze_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/video/{asset_id}/scenes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Scenes */
+        get: operations["scenes_api_v1_video__asset_id__scenes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/video/scenes/{scene_id}/thumbnail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Thumbnail */
+        get: operations["thumbnail_api_v1_video_scenes__scene_id__thumbnail_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/video/map-narration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Map Narration */
+        post: operations["map_narration_api_v1_video_map_narration_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sync/plans/{plan_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Plan */
+        get: operations["get_plan_api_v1_sync_plans__plan_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sync/mappings/{mapping_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Mapping */
+        patch: operations["update_mapping_api_v1_sync_mappings__mapping_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/sync/plans/{plan_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve */
+        post: operations["approve_api_v1_sync_plans__plan_id__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1312,6 +1431,26 @@ export interface components {
              */
             min_silence_seconds: number;
         };
+        /** AnalyzeVideoRequest */
+        AnalyzeVideoRequest: {
+            /**
+             * Asset Id
+             * Format: uuid
+             */
+            asset_id: string;
+            /**
+             * Threshold
+             * @default 27
+             */
+            threshold: number;
+        };
+        /** Anchor */
+        Anchor: {
+            /** Scene */
+            scene: number;
+            /** Narration Seconds */
+            narration_seconds: number;
+        };
         /** Append */
         Append: {
             /**
@@ -1324,6 +1463,15 @@ export interface components {
              * Format: uuid
              */
             asset_id: string;
+        };
+        /** ApproveResult */
+        ApproveResult: {
+            /**
+             * Timeline Id
+             * Format: uuid
+             */
+            timeline_id: string;
+            plan: components["schemas"]["SyncPlanRead"];
         };
         /** AssetRead */
         AssetRead: {
@@ -2179,6 +2327,100 @@ export interface components {
             /** Password */
             password: string;
         };
+        /** MapNarrationRequest */
+        MapNarrationRequest: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /**
+             * Video Asset Id
+             * Format: uuid
+             */
+            video_asset_id: string;
+            /**
+             * Replacement Asset Id
+             * Format: uuid
+             */
+            replacement_asset_id: string;
+            /** Original Transcription Id */
+            original_transcription_id?: string | null;
+            /**
+             * Stt Model Id
+             * @default faster-whisper-small
+             */
+            stt_model_id: string;
+            /** Language */
+            language?: string | null;
+            /** Scene Descriptions */
+            scene_descriptions?: {
+                [key: string]: string;
+            };
+            /** Anchors */
+            anchors?: components["schemas"]["Anchor"][];
+            /**
+             * Threshold
+             * @default 27
+             */
+            threshold: number;
+        };
+        /** MappingRead */
+        MappingRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Position */
+            position: number;
+            /**
+             * Scene Id
+             * Format: uuid
+             */
+            scene_id: string;
+            /** Original Text */
+            original_text: string;
+            /** Replacement Text */
+            replacement_text: string;
+            /** Original Start */
+            original_start: number;
+            /** Original End */
+            original_end: number;
+            /** Narration Start */
+            narration_start: number;
+            /** Narration End */
+            narration_end: number;
+            /** Proposed Start */
+            proposed_start: number;
+            /** Proposed End */
+            proposed_end: number;
+            /** Adjustment */
+            adjustment: {
+                [key: string]: unknown;
+            };
+            /** Confidence */
+            confidence: number;
+            /** Confidence Detail */
+            confidence_detail: {
+                [key: string]: unknown;
+            };
+            /** Ambiguous */
+            ambiguous: boolean;
+            /** Locked */
+            locked: boolean;
+            /** Approved At */
+            approved_at: string | null;
+        };
+        /** MappingUpdate */
+        MappingUpdate: {
+            /** Narration Start */
+            narration_start?: number | null;
+            /** Narration End */
+            narration_end?: number | null;
+            /** Locked */
+            locked?: boolean | null;
+        };
         /** Marker */
         Marker: {
             /**
@@ -2602,6 +2844,30 @@ export interface components {
             /** Capabilities */
             capabilities: string[];
         };
+        /** SceneRead */
+        SceneRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Position */
+            position: number;
+            /** Start Seconds */
+            start_seconds: number;
+            /** End Seconds */
+            end_seconds: number;
+            /** Thumbnail Key */
+            thumbnail_key: string | null;
+            /** Change Score */
+            change_score: number | null;
+            /** Motion Ratio */
+            motion_ratio: number | null;
+            /** Description */
+            description: string;
+            /** Description Source */
+            description_source: string;
+        };
         /** SearchReplace */
         SearchReplace: {
             /** Find */
@@ -2838,6 +3104,34 @@ export interface components {
             style?: components["schemas"]["SubtitleStyle"] | null;
             /** Cues */
             cues?: components["schemas"]["CueWrite"][] | null;
+        };
+        /** SyncPlanRead */
+        SyncPlanRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Status */
+            status: string;
+            /** Project Id */
+            project_id: string | null;
+            /** Video Asset Id */
+            video_asset_id: string;
+            /** Replacement Asset Id */
+            replacement_asset_id: string;
+            /** Semantic */
+            semantic: boolean;
+            /** Notes */
+            notes: string[];
+            /** Mappings */
+            mappings: components["schemas"]["MappingRead"][];
+            /** Scenes */
+            scenes: components["schemas"]["SceneRead"][];
+            /** Approved */
+            approved: boolean;
+            /** Timeline Id */
+            timeline_id: string | null;
         };
         /** TTSModelRead */
         TTSModelRead: {
@@ -6076,6 +6370,231 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["JobRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    analyze_api_v1_video_analyze_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeVideoRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    scenes_api_v1_video__asset_id__scenes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SceneRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    thumbnail_api_v1_video_scenes__scene_id__thumbnail_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scene_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    map_narration_api_v1_video_map_narration_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MapNarrationRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_plan_api_v1_sync_plans__plan_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncPlanRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_mapping_api_v1_sync_mappings__mapping_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mapping_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MappingUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncPlanRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_api_v1_sync_plans__plan_id__approve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApproveResult"];
                 };
             };
             /** @description Validation Error */
