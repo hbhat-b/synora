@@ -60,7 +60,10 @@ def test_duplicate_term_conflicts(alice: Account) -> None:
 
 def test_csv_round_trip(alice: Account) -> None:
     dictionary = _dictionary(alice)
-    csv_body = "term,alias,language,case_sensitive\nLLM,L. L. M.,*,true\nAPI,A. P. I.,en,true\n,missing,*,\n"
+    csv_body = (
+        "term,alias,language,case_sensitive\n"
+        "LLM,L. L. M.,*,true\nAPI,A. P. I.,en,true\n,missing,*,\n"
+    )
     imported = alice.client.post(
         f"/api/v1/pronunciations/dictionaries/{dictionary}/import",
         files={"file": ("terms.csv", io.BytesIO(csv_body.encode()), "text/csv")},
