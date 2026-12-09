@@ -32,10 +32,10 @@ backend/scripts/dev.sh sync               # install backend dependencies
 backend/scripts/dev.sh migrate            # apply database migrations
 backend/scripts/dev.sh api                # API on http://localhost:8100 (docs at /api/docs)
 backend/scripts/dev.sh worker             # background job worker
-cd frontend && npm install && npm run dev # UI on http://localhost:3000
+cd frontend && npm install && npm run dev # UI on http://localhost:3100
 ```
 
-Open http://localhost:3000 and create the initial owner account.
+Open http://localhost:3100 and create the initial owner account.
 
 ## Quality gates
 ```bash

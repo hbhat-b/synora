@@ -50,7 +50,7 @@ class Settings(BaseSettings):
     api_requests_per_minute: int = 600
 
     cors_origins: Annotated[list[str], NoDecode] = Field(
-        default_factory=lambda: ["http://localhost:3000"]
+        default_factory=lambda: ["http://localhost:3100"]
     )
     max_request_bytes: int = 2 * 1024 * 1024
 

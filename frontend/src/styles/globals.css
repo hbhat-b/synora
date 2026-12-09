@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme inline {
+  --color-canvas: var(--syn-canvas);
+  --color-surface: var(--syn-surface);
+  --color-surface-raised: var(--syn-surface-raised);
+  --color-surface-sunken: var(--syn-surface-sunken);
+  --color-line: var(--syn-line);
+  --color-line-strong: var(--syn-line-strong);
+  --color-ink: var(--syn-ink);
+  --color-ink-muted: var(--syn-ink-muted);
+  --color-ink-subtle: var(--syn-ink-subtle);
+  --color-primary: var(--syn-indigo);
+  --color-primary-strong: var(--syn-indigo-strong);
+  --color-primary-soft: var(--syn-indigo-soft);
+  --color-violet: var(--syn-violet);
+  --color-teal: var(--syn-teal);
+  --color-teal-soft: var(--syn-teal-soft);
+  --color-danger: var(--syn-danger);
+  --color-danger-soft: var(--syn-danger-soft);
+  --color-warning: var(--syn-warning);
+  --color-warning-soft: var(--syn-warning-soft);
+  --color-success: var(--syn-success);
+  --color-on-primary: var(--syn-on-primary);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--syn-canvas);
+    color: var(--syn-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--syn-indigo);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--syn-indigo) 40%, transparent);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--syn-line-strong) transparent;
+  }
+}
+
+@layer components {
+  .syn-gradient-text {
+    background: var(--syn-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .syn-hairline {
+    box-shadow: inset 0 0 0 1px var(--syn-line);
+  }
+
+  .syn-grid-bg {
+    background-image:
+      linear-gradient(var(--syn-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--syn-grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 32" fill="none" role="img" aria-label="Synora">
+  <defs>
+    <linearGradient id="syn-w" x1="2" y1="16" x2="30" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="0.55" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#syn-w)">
+    <rect x="2" y="13" width="2.6" height="6" rx="1.3"/>
+    <rect x="6.6" y="9" width="2.6" height="14" rx="1.3"/>
+    <rect x="22.8" y="9" width="2.6" height="14" rx="1.3"/>
+    <rect x="27.4" y="13" width="2.6" height="6" rx="1.3"/>
+  </g>
+  <circle cx="16" cy="16" r="5.2" stroke="url(#syn-w)" stroke-width="2.6"/>
+  <circle cx="16" cy="16" r="1.4" fill="#2DD4BF"/>
+  <text x="42" y="22.5" fill="currentColor" font-family="Geist, Inter, system-ui, sans-serif" font-size="19" font-weight="600" letter-spacing="-0.4">Synora</text>
+</svg>

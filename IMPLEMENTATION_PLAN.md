@@ -31,9 +31,17 @@ executed and passing) · **Blocked**. "Real-model verified" is tracked separatel
 | Workspace isolation for projects and assets (IDOR tests) | Tested |
 | Storage abstraction (local, S3-compatible) with safe keys and range streaming | Tested (local); S3 Implemented |
 | Upload validation (extension, signature, ffprobe decode, duration, quota) | Tested |
-| Job framework (Celery, Redis progress, SSE, cancellation, idempotency) | Implemented |
+| Job framework (Celery, Redis progress, SSE, cancellation, idempotency) | Implemented (exercised end to end in Phase 2) |
+| Usage summary endpoint | Implemented |
 | Health and readiness endpoints | Tested |
-| Frontend shell, branding, auth pages | Planned |
+| Design system (tokens, dark/light), waveform logo, Geist typography | Implemented, verified by screenshots |
+| Landing, sign-in, owner setup, workspace shell, breadcrumbs, theme switch | Tested (unit) and verified in browser |
+| Overview dashboard with live usage, health and active jobs | Verified in browser |
+| Projects (create, rename, duplicate, archive, delete, search) | Implemented |
+| Media assets (drag-and-drop upload with byte progress, preview, waveform, delete) | Implemented |
+| Job monitor with SSE + polling fallback, global notifications | Implemented |
+| Frontend unit tests (Vitest), production build | Tested |
+| Dockerfiles (backend, frontend) | Implemented, not yet built |
 
 ## Phase 2 — Text-to-speech
 | Item | Status |

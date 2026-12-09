@@ -1,0 +1,68 @@
+/* Synora brand tokens. Brand constants never change between themes; semantic tokens do. */
+:root {
+  --syn-midnight: #0b1020;
+  --syn-indigo: #6366f1;
+  --syn-violet: #a78bfa;
+  --syn-teal: #2dd4bf;
+  --syn-cloud: #f8fafc;
+
+  --syn-gradient: linear-gradient(100deg, #6366f1 0%, #a78bfa 55%, #2dd4bf 100%);
+  --syn-gradient-subtle: linear-gradient(
+    180deg,
+    color-mix(in oklab, #6366f1 10%, transparent) 0%,
+    transparent 60%
+  );
+
+  --syn-canvas: #0b1020;
+  --syn-surface: #0f1528;
+  --syn-surface-raised: #151c33;
+  --syn-surface-sunken: #090d1a;
+  --syn-line: #1f2742;
+  --syn-line-strong: #2c3658;
+  --syn-grid: rgba(148, 163, 184, 0.05);
+
+  --syn-ink: #e8ecf6;
+  --syn-ink-muted: #9aa3bd;
+  --syn-ink-subtle: #6b7493;
+
+  --syn-indigo-strong: #818cf8;
+  --syn-indigo-soft: rgba(99, 102, 241, 0.14);
+  --syn-teal-soft: rgba(45, 212, 191, 0.12);
+  --syn-on-primary: #ffffff;
+
+  --syn-danger: #f87171;
+  --syn-danger-soft: rgba(248, 113, 113, 0.12);
+  --syn-warning: #fbbf24;
+  --syn-warning-soft: rgba(251, 191, 36, 0.12);
+  --syn-success: #2dd4bf;
+
+  --syn-waveform: #4b5578;
+  --syn-waveform-progress: #a78bfa;
+}
+
+[data-theme="light"] {
+  --syn-canvas: #f8fafc;
+  --syn-surface: #ffffff;
+  --syn-surface-raised: #ffffff;
+  --syn-surface-sunken: #f1f4f9;
+  --syn-line: #e3e8f0;
+  --syn-line-strong: #cbd3e1;
+  --syn-grid: rgba(11, 16, 32, 0.04);
+
+  --syn-ink: #0b1020;
+  --syn-ink-muted: #4a5571;
+  --syn-ink-subtle: #7a849f;
+
+  --syn-indigo-strong: #4f46e5;
+  --syn-indigo-soft: rgba(99, 102, 241, 0.1);
+  --syn-teal-soft: rgba(13, 148, 136, 0.1);
+
+  --syn-danger: #dc2626;
+  --syn-danger-soft: rgba(220, 38, 38, 0.08);
+  --syn-warning: #b45309;
+  --syn-warning-soft: rgba(217, 119, 6, 0.1);
+  --syn-success: #0d9488;
+
+  --syn-waveform: #b8c1d6;
+  --syn-waveform-progress: #6366f1;
+}
