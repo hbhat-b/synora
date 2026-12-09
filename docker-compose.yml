@@ -1,0 +1,132 @@
+name: synora
+
+x-backend-common: &backend-common
+  build:
+    context: ./backend
+    dockerfile: Dockerfile
+  image: synora/backend:local
+  env_file: .env
+  environment:
+    SYNORA_DATABASE_URL: postgresql+psycopg://synora:${SYNORA_POSTGRES_PASSWORD:?set SYNORA_POSTGRES_PASSWORD}@synora-postgres:5432/synora
+    SYNORA_REDIS_URL: redis://synora-redis:6379/0
+    SYNORA_STORAGE_ROOT: /data/storage
+    SYNORA_MODELS_ROOT: /data/models
+  volumes:
+    - ./storage:/data/storage
+    - ./models:/data/models
+  depends_on:
+    synora-postgres:
+      condition: service_healthy
+    synora-redis:
+      condition: service_healthy
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  synora-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: synora
+      POSTGRES_PASSWORD: ${SYNORA_POSTGRES_PASSWORD:?set SYNORA_POSTGRES_PASSWORD}
+      POSTGRES_DB: synora
+    volumes:
+      - synora-postgres-data:/var/lib/postgresql/data
+      - ./infrastructure/docker/postgres-init.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    ports:
+      - "127.0.0.1:${SYNORA_POSTGRES_HOST_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synora -d synora"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    profiles: ["infra", "cpu", "gpu", "remote"]
+
+  synora-redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1000"]
+    volumes:
+      - synora-redis-data:/data
+    ports:
+      - "127.0.0.1:${SYNORA_REDIS_HOST_PORT:-6380}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    profiles: ["infra", "cpu", "gpu", "remote"]
+
+  synora-backend:
+    <<: *backend-common
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8100 --proxy-headers"]
+    ports:
+      - "127.0.0.1:8100:8100"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8100/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    profiles: ["cpu", "gpu", "remote"]
+
+  synora-tts-worker:
+    <<: *backend-common
+    command: ["celery", "-A", "app.workers.celery_app", "worker", "-Q", "tts,model", "-n", "tts@%h", "--concurrency", "1", "-l", "INFO"]
+    profiles: ["cpu", "gpu", "remote"]
+
+  synora-stt-worker:
+    <<: *backend-common
+    command: ["celery", "-A", "app.workers.celery_app", "worker", "-Q", "stt,alignment,semantic", "-n", "stt@%h", "--concurrency", "1", "-l", "INFO"]
+    profiles: ["cpu", "gpu", "remote"]
+
+  synora-media-worker:
+    <<: *backend-common
+    command: ["celery", "-A", "app.workers.celery_app", "worker", "-Q", "audio,video,render", "-n", "media@%h", "--concurrency", "2", "-l", "INFO"]
+    profiles: ["cpu", "gpu", "remote"]
+
+  synora-maya-runtime:
+    build:
+      context: ./backend/runtimes/maya
+    image: synora/maya-runtime:local
+    environment:
+      SYNORA_RUNTIME_TOKEN: ${SYNORA_MAYA_RUNTIME_TOKEN:?set SYNORA_MAYA_RUNTIME_TOKEN}
+      HF_HOME: /models/huggingface
+    volumes:
+      - ./models:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    profiles: ["gpu"]
+
+  synora-alignment-runtime:
+    build:
+      context: ./backend/runtimes/alignment
+    image: synora/alignment-runtime:local
+    environment:
+      SYNORA_RUNTIME_TOKEN: ${SYNORA_ALIGNMENT_RUNTIME_TOKEN:?set SYNORA_ALIGNMENT_RUNTIME_TOKEN}
+      HF_HOME: /models/huggingface
+    volumes:
+      - ./models:/models
+      - ./storage:/data/storage:ro
+    profiles: ["gpu", "alignment"]
+
+  synora-frontend:
+    build:
+      context: ./frontend
+    image: synora/frontend:local
+    environment:
+      SYNORA_BACKEND_URL: http://synora-backend:8100
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - synora-backend
+    profiles: ["cpu", "gpu", "remote"]
+
+volumes:
+  synora-postgres-data:
+  synora-redis-data:

@@ -1,0 +1,28 @@
+repos:
+  - repo: local
+    hooks:
+      - id: file-length
+        name: Source files stay within 300 lines
+        entry: python scripts/check_file_lengths.py
+        language: system
+        pass_filenames: false
+      - id: attribution
+        name: No AI attribution signatures
+        entry: python scripts/check_attribution.py
+        language: system
+        pass_filenames: false
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^backend/
+      - id: ruff-format
+        files: ^backend/
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-merge-conflict

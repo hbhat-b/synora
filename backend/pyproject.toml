@@ -1,0 +1,116 @@
+[project]
+name = "synora-backend"
+version = "0.1.0"
+description = "Synora API, workers and media processing services"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "Proprietary" }
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "email-validator>=2.2",
+  "sqlalchemy>=2.0.36",
+  "alembic>=1.14",
+  "psycopg[binary]>=3.2; sys_platform != 'win32'",
+  "pg8000>=1.31",
+  "redis>=5.2",
+  "celery>=5.4",
+  "argon2-cffi>=23.1",
+  "pyjwt>=2.10",
+  "python-multipart>=0.0.18",
+  "httpx>=0.28",
+  "numpy>=1.26",
+  "soundfile>=0.12",
+  "pyloudnorm>=0.1.1",
+  "boto3>=1.35",
+  "psutil>=6.1",
+]
+
+[project.optional-dependencies]
+ml = [
+  "faster-whisper>=1.1",
+  "kokoro-onnx>=0.4.9",
+  "onnxruntime>=1.20",
+  "tokenizers>=0.20",
+  "huggingface-hub>=0.26",
+  "scenedetect>=0.6.5",
+  "opencv-python-headless>=4.10",
+  "librosa>=0.10.2",
+  "scipy>=1.14",
+]
+ml-torch = [
+  "torch>=2.5",
+  "kokoro>=0.9.4",
+  "sentence-transformers>=3.3",
+]
+
+[dependency-groups]
+dev = [
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "types-psutil",
+  "boto3-stubs[s3]",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["app/db/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "N", "SIM", "RUF", "PTH", "ASYNC"]
+ignore = ["S101", "B008", "RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108", "S603", "S607"]
+"app/media/ffmpeg/*" = ["S603"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = ["app/db/migrations/"]
+
+[[tool.mypy.overrides]]
+module = [
+  "kokoro.*", "faster_whisper.*", "sentence_transformers.*", "scenedetect.*",
+  "cv2.*", "librosa.*", "scipy.*", "soundfile.*", "pyloudnorm.*", "celery.*",
+  "torch.*", "kombu.*", "botocore.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["app.workers.celery_app", "app.workers.tasks.*"]
+disallow_untyped_decorators = false
+disallow_untyped_calls = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integration: requires PostgreSQL, Redis and FFmpeg",
+  "model: requires installed model weights (real inference)",
+  "gpu: requires an NVIDIA GPU",
+]
+addopts = "-ra"

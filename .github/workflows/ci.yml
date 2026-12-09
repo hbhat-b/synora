@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: File length limit
+        run: python scripts/check_file_lengths.py
+      - name: Attribution check
+        run: python scripts/check_attribution.py
+
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: synora
+          POSTGRES_PASSWORD: synora-ci
+          POSTGRES_DB: synora_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U synora" --health-interval 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      SYNORA_SECRET_KEY: ci-secret-key-with-sufficient-length-0123456789
+      SYNORA_DATABASE_URL: postgresql+psycopg://synora:synora-ci@localhost:5432/synora_test
+      SYNORA_TEST_DATABASE_URL: postgresql+psycopg://synora:synora-ci@localhost:5432/synora_test
+      SYNORA_REDIS_URL: redis://localhost:6379/0
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - run: uv sync --python 3.12
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy app
+      - name: Tests (no model weights or GPU)
+        run: uv run pytest -m "not model and not gpu"
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
