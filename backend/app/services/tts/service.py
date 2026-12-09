@@ -67,12 +67,12 @@ def start_generation(
     db: Session, principal: Principal, payload: GenerateRequest | PreviewRequest, *, preview: bool
 ) -> tuple[SpeechGeneration, Job]:
     ensure_project(db, principal, payload.project_id)
-    info = resolve_provider(payload.provider_id)
     voice_version = 1
     if payload.voice_profile_id:
-        profile = ensure_voice_usable(db, principal, payload.voice_profile_id, info.id)
+        profile = ensure_voice_usable(db, principal, payload.voice_profile_id, payload.provider_id)
         voice_version = profile.version
-    else:
+    info = resolve_provider(payload.provider_id)
+    if not payload.voice_profile_id:
         _validate_voice(info, payload.voice, payload.language)
     parameters = _parameters(info, payload.parameters)
     options: dict[str, Any] = {"preview": preview, "voice_version": voice_version}

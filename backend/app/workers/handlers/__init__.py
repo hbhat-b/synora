@@ -1,3 +1,3 @@
-from app.workers.handlers import models, stt, tts
+from app.workers.handlers import audio, models, stt, tts, voices
 
-__all__ = ["models", "stt", "tts"]
+__all__ = ["audio", "models", "stt", "tts", "voices"]
