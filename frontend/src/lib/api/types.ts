@@ -59,3 +59,13 @@ export type AudioPreset = Schemas["PresetRead"];
 export type AudioRenderRequest = Schemas["RenderRequest"];
 export type AudioRenderAccepted = Schemas["RenderAccepted"];
 export type AudioOperation = NonNullable<Schemas["RenderRequest"]["operations"]>[number];
+
+export type Timeline = Schemas["TimelineRead"];
+export type TimelineVersion = Schemas["TimelineVersionRead"];
+export type TimelineDocument = Schemas["TimelineDocument"];
+export type TimelineTrack = Schemas["Track"];
+export type TimelineClip = NonNullable<TimelineTrack["clips"]>[number];
+export type MediaClip = Schemas["MediaClip"];
+export type SubtitleTrack = Schemas["SubtitleTrackRead"];
+export type SubtitleCue = Schemas["CueRead"];
+export type SubtitleStyle = Schemas["SubtitleStyle"];

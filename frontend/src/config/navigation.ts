@@ -107,8 +107,7 @@ export const NAVIGATION: NavSection[] = [
         label: "Video Studio",
         href: "/studio",
         icon: Clapperboard,
-        status: "planned",
-        phase: 5,
+        status: "available",
         description: "Multi-track video editing",
       },
       {

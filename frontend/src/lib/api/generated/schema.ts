@@ -1065,6 +1065,231 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/timelines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Timelines */
+        get: operations["list_timelines_api_v1_timelines_get"];
+        put?: never;
+        /** Create Timeline */
+        post: operations["create_timeline_api_v1_timelines_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/timelines/{timeline_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Timeline */
+        get: operations["get_timeline_api_v1_timelines__timeline_id__get"];
+        /** Save Timeline */
+        put: operations["save_timeline_api_v1_timelines__timeline_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/timelines/{timeline_id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Versions */
+        get: operations["versions_api_v1_timelines__timeline_id__versions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/timelines/{timeline_id}/versions/{version}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore */
+        post: operations["restore_api_v1_timelines__timeline_id__versions__version__restore_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/video/render": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Render */
+        post: operations["render_api_v1_video_render_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/video/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview */
+        post: operations["preview_api_v1_video_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subtitles/tracks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tracks */
+        get: operations["list_tracks_api_v1_subtitles_tracks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subtitles/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate */
+        post: operations["generate_api_v1_subtitles_generate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subtitles/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import File */
+        post: operations["import_file_api_v1_subtitles_import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subtitles/tracks/{track_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Track */
+        get: operations["get_track_api_v1_subtitles_tracks__track_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Track */
+        delete: operations["delete_track_api_v1_subtitles_tracks__track_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Track */
+        patch: operations["update_track_api_v1_subtitles_tracks__track_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/subtitles/tracks/{track_id}/replace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Replace Text */
+        post: operations["replace_text_api_v1_subtitles_tracks__track_id__replace_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subtitles/tracks/{track_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export */
+        get: operations["export_api_v1_subtitles_tracks__track_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subtitles/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Remove Streams */
+        post: operations["remove_streams_api_v1_subtitles_remove_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1211,6 +1436,16 @@ export interface components {
              */
             file: string;
         };
+        /** Body_import_file_api_v1_subtitles_import_post */
+        Body_import_file_api_v1_subtitles_import_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+            /** Project Id */
+            project_id?: string | null;
+        };
         /** Body_new_version_api_v1_voices_profiles__profile_id__reference_post */
         Body_new_version_api_v1_voices_profiles__profile_id__reference_post: {
             /**
@@ -1341,6 +1576,35 @@ export interface components {
             revoked_at: string | null;
             /** Reference Asset Id */
             reference_asset_id: string | null;
+        };
+        /** CueIssueRead */
+        CueIssueRead: {
+            /** Index */
+            index: number;
+            /** Kind */
+            kind: string;
+            /** Message */
+            message: string;
+        };
+        /** CueRead */
+        CueRead: {
+            /** Position */
+            position: number;
+            /** Start Seconds */
+            start_seconds: number;
+            /** End Seconds */
+            end_seconds: number;
+            /** Text */
+            text: string;
+        };
+        /** CueWrite */
+        CueWrite: {
+            /** Start Seconds */
+            start_seconds: number;
+            /** End Seconds */
+            end_seconds: number;
+            /** Text */
+            text: string;
         };
         /** CurrentUser */
         CurrentUser: {
@@ -1655,6 +1919,27 @@ export interface components {
             /** Idempotency Key */
             idempotency_key?: string | null;
         };
+        /** GenerateSubtitles */
+        GenerateSubtitles: {
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "transcription" | "speech_generation";
+            /**
+             * Source Id
+             * Format: uuid
+             */
+            source_id: string;
+            /**
+             * Name
+             * @default Captions
+             */
+            name: string;
+            /** Project Id */
+            project_id?: string | null;
+            style?: components["schemas"]["SubtitleStyle"];
+        };
         /** GenerationAccepted */
         GenerationAccepted: {
             generation: components["schemas"]["GenerationRead"];
@@ -1727,6 +2012,45 @@ export interface components {
             type: "highpass";
             /** Frequency */
             frequency: number;
+        };
+        /** ImageOverlayClip */
+        ImageOverlayClip: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "image";
+            /** Id */
+            id: string;
+            /**
+             * Asset Id
+             * Format: uuid
+             */
+            asset_id: string;
+            /** Timeline Start */
+            timeline_start: number;
+            /** Duration */
+            duration: number;
+            /**
+             * X
+             * @default 0
+             */
+            x: number;
+            /**
+             * Y
+             * @default 0
+             */
+            y: number;
+            /**
+             * Width
+             * @default 0.25
+             */
+            width: number;
+            /**
+             * Opacity
+             * @default 1
+             */
+            opacity: number;
         };
         /** ImportResult */
         ImportResult: {
@@ -1854,6 +2178,54 @@ export interface components {
             email: string;
             /** Password */
             password: string;
+        };
+        /** Marker */
+        Marker: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "marker";
+            /** Id */
+            id: string;
+            /** Time */
+            time: number;
+            /**
+             * Label
+             * @default
+             */
+            label: string;
+        };
+        /** MediaClip */
+        MediaClip: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "media";
+            /** Id */
+            id: string;
+            /**
+             * Asset Id
+             * Format: uuid
+             */
+            asset_id: string;
+            /** Source Start */
+            source_start: number;
+            /** Source End */
+            source_end: number;
+            /** Timeline Start */
+            timeline_start: number;
+            /**
+             * Volume
+             * @default 1
+             */
+            volume: number;
+            /**
+             * Hold Seconds
+             * @default 0
+             */
+            hold_seconds: number;
         };
         /** Message */
         Message: {
@@ -2124,6 +2496,14 @@ export interface components {
             /** Workspace Name */
             workspace_name: string;
         };
+        /** RemoveStreamsRequest */
+        RemoveStreamsRequest: {
+            /**
+             * Asset Id
+             * Format: uuid
+             */
+            asset_id: string;
+        };
         /** RenderAccepted */
         RenderAccepted: {
             job: components["schemas"]["JobRead"];
@@ -2239,6 +2619,18 @@ export interface components {
              */
             whole_word: boolean;
         };
+        /** SearchReplaceCues */
+        SearchReplaceCues: {
+            /** Find */
+            find: string;
+            /** Replace */
+            replace: string;
+            /**
+             * Case Sensitive
+             * @default false
+             */
+            case_sensitive: boolean;
+        };
         /** SegmentEdit */
         SegmentEdit: {
             /**
@@ -2334,6 +2726,119 @@ export interface components {
             /** Factor */
             factor: number;
         };
+        /** SubtitleClip */
+        SubtitleClip: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "subtitles";
+            /** Id */
+            id: string;
+            /**
+             * Subtitle Track Id
+             * Format: uuid
+             */
+            subtitle_track_id: string;
+            /**
+             * Burn In
+             * @default true
+             */
+            burn_in: boolean;
+        };
+        /** SubtitleStyle */
+        SubtitleStyle: {
+            /**
+             * Font
+             * @default DejaVu Sans
+             */
+            font: string;
+            /**
+             * Size
+             * @default 44
+             */
+            size: number;
+            /**
+             * Color
+             * @default #F8FAFC
+             */
+            color: string;
+            /**
+             * Background Opacity
+             * @default 0.55
+             */
+            background_opacity: number;
+            /**
+             * Position
+             * @default bottom
+             * @enum {string}
+             */
+            position: "bottom" | "middle" | "top";
+            /**
+             * Margin
+             * @default 60
+             */
+            margin: number;
+            /**
+             * Max Lines
+             * @default 2
+             */
+            max_lines: number;
+            /**
+             * Max Chars Per Line
+             * @default 42
+             */
+            max_chars_per_line: number;
+            /**
+             * Bold
+             * @default false
+             */
+            bold: boolean;
+        };
+        /** SubtitleTrackRead */
+        SubtitleTrackRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Project Id */
+            project_id: string | null;
+            /** Name */
+            name: string;
+            /** Language */
+            language: string;
+            /** Source */
+            source: string;
+            /** Source Id */
+            source_id: string | null;
+            /** Style */
+            style: {
+                [key: string]: unknown;
+            };
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Cues */
+            cues?: components["schemas"]["CueRead"][];
+            /** Issues */
+            issues?: components["schemas"]["CueIssueRead"][];
+        };
+        /** SubtitleTrackUpdate */
+        SubtitleTrackUpdate: {
+            /** Name */
+            name?: string | null;
+            style?: components["schemas"]["SubtitleStyle"] | null;
+            /** Cues */
+            cues?: components["schemas"]["CueWrite"][] | null;
+        };
         /** TTSModelRead */
         TTSModelRead: {
             /** Id */
@@ -2362,6 +2867,167 @@ export interface components {
             max_segment_chars: number;
             /** Expressive Tags */
             expressive_tags: string[];
+        };
+        /** TextOverlayClip */
+        TextOverlayClip: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "text";
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+            /** Timeline Start */
+            timeline_start: number;
+            /** Duration */
+            duration: number;
+            /**
+             * X
+             * @default 0.05
+             */
+            x: number;
+            /**
+             * Y
+             * @default 0.05
+             */
+            y: number;
+            /**
+             * Font Size
+             * @default 36
+             */
+            font_size: number;
+            /**
+             * Color
+             * @default #F8FAFC
+             */
+            color: string;
+            /**
+             * Background
+             * @default #0B1020
+             */
+            background: string | null;
+            /**
+             * Background Opacity
+             * @default 0.6
+             */
+            background_opacity: number;
+        };
+        /** TimelineCreate */
+        TimelineCreate: {
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /**
+             * Name
+             * @default Main timeline
+             */
+            name: string;
+            /** Source Asset Id */
+            source_asset_id?: string | null;
+        };
+        /** TimelineDocument */
+        TimelineDocument: {
+            /**
+             * Version
+             * @default 1
+             * @constant
+             */
+            version: 1;
+            /** Width */
+            width: number;
+            /** Height */
+            height: number;
+            /** Fps */
+            fps: number;
+            /** Tracks */
+            tracks: components["schemas"]["Track"][];
+        };
+        /** TimelineRead */
+        TimelineRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Name */
+            name: string;
+            /** Current Version */
+            current_version: number;
+            /** Document */
+            document: {
+                [key: string]: unknown;
+            };
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** TimelineSave */
+        TimelineSave: {
+            document: components["schemas"]["TimelineDocument"];
+            /** Expected Version */
+            expected_version: number;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Autosave
+             * @default false
+             */
+            autosave: boolean;
+        };
+        /** TimelineVersionRead */
+        TimelineVersionRead: {
+            /** Version */
+            version: number;
+            /** Note */
+            note: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** Track */
+        Track: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "video" | "original_audio" | "narration" | "music" | "subtitles" | "image_overlay" | "text_overlay" | "markers";
+            /** Name */
+            name: string;
+            /**
+             * Muted
+             * @default false
+             */
+            muted: boolean;
+            /**
+             * Solo
+             * @default false
+             */
+            solo: boolean;
+            /**
+             * Volume
+             * @default 1
+             */
+            volume: number;
+            /** Clips */
+            clips?: (components["schemas"]["MediaClip"] | components["schemas"]["ImageOverlayClip"] | components["schemas"]["TextOverlayClip"] | components["schemas"]["SubtitleClip"] | components["schemas"]["Marker"])[];
         };
         /** TranscribeRequest */
         TranscribeRequest: {
@@ -2553,6 +3219,29 @@ export interface components {
             created_at: string;
             /** Author Id */
             author_id: string | null;
+        };
+        /** VideoRenderRequest */
+        VideoRenderRequest: {
+            /**
+             * Preset
+             * @default original
+             * @enum {string}
+             */
+            preset: "original" | "1080p" | "720p" | "custom";
+            /** Width */
+            width?: number | null;
+            /** Height */
+            height?: number | null;
+            /**
+             * Timeline Id
+             * Format: uuid
+             */
+            timeline_id: string;
+            /**
+             * Preview
+             * @default false
+             */
+            preview: boolean;
         };
         /** VoiceProfileAccepted */
         VoiceProfileAccepted: {
@@ -4834,6 +5523,560 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_timelines_api_v1_timelines_get: {
+        parameters: {
+            query?: {
+                project_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimelineRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_timeline_api_v1_timelines_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TimelineCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimelineRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_timeline_api_v1_timelines__timeline_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                timeline_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimelineRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_timeline_api_v1_timelines__timeline_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                timeline_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TimelineSave"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimelineRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    versions_api_v1_timelines__timeline_id__versions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                timeline_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimelineVersionRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_api_v1_timelines__timeline_id__versions__version__restore_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                timeline_id: string;
+                version: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimelineRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    render_api_v1_video_render_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VideoRenderRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_api_v1_video_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VideoRenderRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_tracks_api_v1_subtitles_tracks_get: {
+        parameters: {
+            query?: {
+                project_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubtitleTrackRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_api_v1_subtitles_generate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateSubtitles"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubtitleTrackRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_file_api_v1_subtitles_import_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_file_api_v1_subtitles_import_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubtitleTrackRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_track_api_v1_subtitles_tracks__track_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                track_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubtitleTrackRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_track_api_v1_subtitles_tracks__track_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                track_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_track_api_v1_subtitles_tracks__track_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                track_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubtitleTrackUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubtitleTrackRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    replace_text_api_v1_subtitles_tracks__track_id__replace_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                track_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SearchReplaceCues"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubtitleTrackRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_api_v1_subtitles_tracks__track_id__export_get: {
+        parameters: {
+            query?: {
+                format?: "srt" | "vtt" | "ass";
+                width?: number;
+                height?: number;
+            };
+            header?: never;
+            path: {
+                track_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_streams_api_v1_subtitles_remove_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemoveStreamsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobRead"];
+                };
             };
             /** @description Validation Error */
             422: {

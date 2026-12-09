@@ -9,6 +9,7 @@ import { Notice } from "@/components/ui/feedback";
 import { Field, Input } from "@/components/ui/input";
 import { signInSchema, useSignIn, type SignInValues } from "@/features/auth/api";
 import { ApiError } from "@/lib/api/client";
+import { useHydrated } from "@/lib/use-hydrated";
 
 function safeNext(value: string | null): string {
   return value && value.startsWith("/") && !value.startsWith("//") ? value : "/dashboard";
@@ -23,6 +24,7 @@ export function SignInForm() {
     defaultValues: { email: "", password: "" },
   });
   const errors = form.formState.errors;
+  const hydrated = useHydrated();
 
   const onSubmit = form.handleSubmit((values) => {
     signIn.mutate(values, { onSuccess: () => router.replace(safeNext(params.get("next"))) });
@@ -36,7 +38,7 @@ export function SignInForm() {
         : null;
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
+    <form method="post" onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
       {failure ? <Notice tone="danger">{failure}</Notice> : null}
       <Field label="Email" htmlFor="email" error={errors.email?.message}>
         <Input
@@ -56,7 +58,13 @@ export function SignInForm() {
           {...form.register("password")}
         />
       </Field>
-      <Button type="submit" size="lg" loading={signIn.isPending} className="mt-2">
+      <Button
+        type="submit"
+        size="lg"
+        loading={signIn.isPending}
+        disabled={!hydrated}
+        className="mt-2"
+      >
         Sign in
       </Button>
     </form>

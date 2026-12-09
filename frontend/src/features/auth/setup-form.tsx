@@ -9,6 +9,7 @@ import { Notice } from "@/components/ui/feedback";
 import { Field, Input } from "@/components/ui/input";
 import { setupSchema, useCreateOwner, type SetupValues } from "@/features/auth/api";
 import { ApiError } from "@/lib/api/client";
+import { useHydrated } from "@/lib/use-hydrated";
 
 const FIELDS: { name: keyof SetupValues; label: string; type: string; autoComplete: string }[] = [
   { name: "display_name", label: "Your name", type: "text", autoComplete: "name" },
@@ -26,6 +27,7 @@ export function SetupForm() {
     defaultValues: { display_name: "", workspace_name: "", email: "", password: "", confirm: "" },
   });
   const errors = form.formState.errors;
+  const hydrated = useHydrated();
 
   const onSubmit = form.handleSubmit((values) => {
     createOwner.mutate(values, { onSuccess: () => router.replace("/dashboard") });
@@ -39,7 +41,7 @@ export function SetupForm() {
         : null;
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
+    <form method="post" onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
       {failure ? <Notice tone="danger">{failure}</Notice> : null}
       {FIELDS.map((field) => (
         <Field
@@ -62,7 +64,13 @@ export function SetupForm() {
           />
         </Field>
       ))}
-      <Button type="submit" size="lg" loading={createOwner.isPending} className="mt-2">
+      <Button
+        type="submit"
+        size="lg"
+        loading={createOwner.isPending}
+        disabled={!hydrated}
+        className="mt-2"
+      >
         Create owner account
       </Button>
     </form>
