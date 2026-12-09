@@ -28,7 +28,7 @@ command="${1:-}"
 shift || true
 
 case "$command" in
-  sync) uv sync --python 3.12 --extra ml --extra ml-torch "$@" ;;
+  sync) uv sync --python 3.12 --extra ml "$@" ;;
   migrate) uv run alembic upgrade head ;;
   api) uv run uvicorn app.main:app --host 0.0.0.0 --port 8100 --reload "$@" ;;
   worker)

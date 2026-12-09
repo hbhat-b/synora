@@ -15,11 +15,11 @@ COPY --from=ghcr.io/astral-sh/uv:0.9 /uv /usr/local/bin/uv
 
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
-RUN uv sync --frozen --no-dev --extra ml --extra ml-torch --no-install-project
+RUN uv sync --frozen --no-dev --extra ml --no-install-project
 
 COPY alembic.ini ./
 COPY app ./app
-RUN uv sync --frozen --no-dev --extra ml --extra ml-torch
+RUN uv sync --frozen --no-dev --extra ml
 
 RUN useradd --system --uid 10001 --home /app synora \
     && mkdir -p /data/storage /data/models \

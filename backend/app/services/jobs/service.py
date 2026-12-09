@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.auth.permissions import Principal
+from app.core.config.settings import get_settings
 from app.core.errors import ConflictError, NotFoundError
 from app.db.models import Job, JobEvent
 from app.services.jobs import events
@@ -99,6 +100,12 @@ def dispatch(db: Session, job: Job) -> Job:
 
     db.commit()
     if job.task_id:
+        return job
+    if get_settings().celery_task_always_eager:
+        from app.workers.tasks.runner import run_job
+
+        run_job.apply(args=[str(job.id)])
+        db.refresh(job)
         return job
     result = celery_app.send_task(
         "synora.run_job", args=[str(job.id)], queue=job.queue, priority=job.priority
