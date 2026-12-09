@@ -387,6 +387,302 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Models */
+        get: operations["list_models_api_v1_models_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/hardware": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Hardware */
+        get: operations["hardware_api_v1_models_hardware_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/{model_id}/capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Capabilities */
+        get: operations["capabilities_api_v1_models__model_id__capabilities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/{model_id}/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Install */
+        post: operations["install_api_v1_models__model_id__install_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/{model_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove */
+        delete: operations["remove_api_v1_models__model_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tts/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tts Models
+         * @description TTS engines in preference order with the languages, voices and controls they support.
+         */
+        get: operations["tts_models_api_v1_tts_models_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tts/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate */
+        post: operations["generate_api_v1_tts_generate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tts/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview */
+        post: operations["preview_api_v1_tts_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tts/generations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Generations */
+        get: operations["list_generations_api_v1_tts_generations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tts/generations/{generation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Generation */
+        get: operations["get_generation_api_v1_tts_generations__generation_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pronunciations/dictionaries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Dictionaries */
+        get: operations["list_dictionaries_api_v1_pronunciations_dictionaries_get"];
+        put?: never;
+        /** Create Dictionary */
+        post: operations["create_dictionary_api_v1_pronunciations_dictionaries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pronunciations/dictionaries/{dictionary_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Dictionary */
+        delete: operations["delete_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Dictionary */
+        patch: operations["update_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/pronunciations/dictionaries/{dictionary_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Dictionary */
+        get: operations["export_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pronunciations/dictionaries/{dictionary_id}/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import Dictionary */
+        post: operations["import_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pronunciations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Entries */
+        get: operations["list_entries_api_v1_pronunciations_get"];
+        put?: never;
+        /** Create Entry */
+        post: operations["create_entry_api_v1_pronunciations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pronunciations/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Entry */
+        delete: operations["delete_entry_api_v1_pronunciations__entry_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Entry */
+        patch: operations["update_entry_api_v1_pronunciations__entry_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/pronunciations/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview */
+        post: operations["preview_api_v1_pronunciations_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -433,6 +729,14 @@ export interface components {
             /** Original Filename */
             original_filename?: string | null;
         };
+        /** Body_import_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__import_post */
+        Body_import_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__import_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+        };
         /** Body_upload_api_v1_assets_upload_post */
         Body_upload_api_v1_assets_upload_post: {
             /**
@@ -472,6 +776,170 @@ export interface components {
             /** Auth Method */
             auth_method: string;
         };
+        /** DictionaryCreate */
+        DictionaryCreate: {
+            /** Name */
+            name: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Project Id */
+            project_id?: string | null;
+        };
+        /** DictionaryRead */
+        DictionaryRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Project Id */
+            project_id: string | null;
+            /** Enabled */
+            enabled: boolean;
+            /**
+             * Entry Count
+             * @default 0
+             */
+            entry_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** DictionaryUpdate */
+        DictionaryUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Enabled */
+            enabled?: boolean | null;
+        };
+        /** EntryCreate */
+        EntryCreate: {
+            /** Term */
+            term: string;
+            /** Alias */
+            alias: string;
+            /**
+             * Language
+             * @default *
+             */
+            language: string;
+            /**
+             * Case Sensitive
+             * @default false
+             */
+            case_sensitive: boolean;
+            /**
+             * Whole Word
+             * @default true
+             */
+            whole_word: boolean;
+            /** Phonetic */
+            phonetic?: string | null;
+            /**
+             * Priority
+             * @default 0
+             */
+            priority: number;
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /**
+             * Dictionary Id
+             * Format: uuid
+             */
+            dictionary_id: string;
+        };
+        /** EntryRead */
+        EntryRead: {
+            /** Term */
+            term: string;
+            /** Alias */
+            alias: string;
+            /**
+             * Language
+             * @default *
+             */
+            language: string;
+            /**
+             * Case Sensitive
+             * @default false
+             */
+            case_sensitive: boolean;
+            /**
+             * Whole Word
+             * @default true
+             */
+            whole_word: boolean;
+            /** Phonetic */
+            phonetic?: string | null;
+            /**
+             * Priority
+             * @default 0
+             */
+            priority: number;
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Dictionary Id
+             * Format: uuid
+             */
+            dictionary_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** EntryUpdate */
+        EntryUpdate: {
+            /** Term */
+            term?: string | null;
+            /** Alias */
+            alias?: string | null;
+            /** Language */
+            language?: string | null;
+            /** Case Sensitive */
+            case_sensitive?: boolean | null;
+            /** Whole Word */
+            whole_word?: boolean | null;
+            /** Phonetic */
+            phonetic?: string | null;
+            /** Priority */
+            priority?: number | null;
+            /** Enabled */
+            enabled?: boolean | null;
+        };
         /** FolderCreate */
         FolderCreate: {
             /** Name */
@@ -496,10 +964,108 @@ export interface components {
              */
             created_at: string;
         };
+        /** GenerateRequest */
+        GenerateRequest: {
+            /** Text */
+            text: string;
+            /** Provider Id */
+            provider_id: string;
+            /** Voice */
+            voice: string;
+            /** Language */
+            language: string;
+            /** Parameters */
+            parameters?: {
+                [key: string]: unknown;
+            };
+            pauses?: components["schemas"]["PauseConfig"];
+            /** Project Id */
+            project_id?: string | null;
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+            /** Previous Generation Id */
+            previous_generation_id?: string | null;
+            /** Regenerate Positions */
+            regenerate_positions?: number[];
+            /** Voice Profile Id */
+            voice_profile_id?: string | null;
+            /** Idempotency Key */
+            idempotency_key?: string | null;
+        };
+        /** GenerationAccepted */
+        GenerationAccepted: {
+            generation: components["schemas"]["GenerationRead"];
+            job: components["schemas"]["JobRead"];
+        };
+        /** GenerationOutput */
+        GenerationOutput: {
+            /** Format */
+            format: string;
+            /**
+             * Asset Id
+             * Format: uuid
+             */
+            asset_id: string;
+        };
+        /** GenerationRead */
+        GenerationRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Project Id */
+            project_id: string | null;
+            /** Provider Id */
+            provider_id: string;
+            /** Model Version */
+            model_version: string;
+            /** Voice Id */
+            voice_id: string;
+            /** Voice Profile Id */
+            voice_profile_id: string | null;
+            /** Language */
+            language: string;
+            /** Parameters */
+            parameters: {
+                [key: string]: unknown;
+            };
+            /** Display Text */
+            display_text: string;
+            /** Status */
+            status: string;
+            /** Output Asset Id */
+            output_asset_id: string | null;
+            /** Duration Seconds */
+            duration_seconds: number | null;
+            /** Inference Seconds */
+            inference_seconds: number | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Outputs */
+            outputs?: components["schemas"]["GenerationOutput"][];
+            /** Segments */
+            segments?: components["schemas"]["SegmentRead"][];
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ImportResult */
+        ImportResult: {
+            /** Created */
+            created: number;
+            /** Updated */
+            updated: number;
+            /** Skipped */
+            skipped: string[];
         };
         /** JobEventRead */
         JobEventRead: {
@@ -579,6 +1145,13 @@ export interface components {
             /** Bytes */
             bytes: number;
         };
+        /** LanguageRead */
+        LanguageRead: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+        };
         /** LoginRequest */
         LoginRequest: {
             /**
@@ -593,6 +1166,64 @@ export interface components {
         Message: {
             /** Message */
             message: string;
+        };
+        /** ModelRead */
+        ModelRead: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Provider */
+            provider: string;
+            /** Kind */
+            kind: string;
+            /** Deployment */
+            deployment: string;
+            /** Version */
+            version: string;
+            /** License */
+            license: string;
+            /** Description */
+            description: string;
+            /** Approximate Bytes */
+            approximate_bytes: number;
+            /** Installed Bytes */
+            installed_bytes: number;
+            /** Status */
+            status: string;
+            /** Status Detail */
+            status_detail: string | null;
+            /** Cpu Supported */
+            cpu_supported: boolean;
+            /** Gpu Required */
+            gpu_required: boolean;
+            /** Capabilities */
+            capabilities: string[];
+            /** Cache Location */
+            cache_location: string | null;
+        };
+        /** NormalizationPreview */
+        NormalizationPreview: {
+            /** Display */
+            display: string;
+            /** Synthesis */
+            synthesis: string;
+            /** Replacements */
+            replacements: components["schemas"]["ReplacementRead"][];
+            /** Rules Considered */
+            rules_considered: number;
+        };
+        /** NormalizationPreviewRequest */
+        NormalizationPreviewRequest: {
+            /** Text */
+            text: string;
+            /**
+             * Language
+             * @default en
+             */
+            language: string;
+            /** Project Id */
+            project_id?: string | null;
         };
         /** Page[AssetRead] */
         Page_AssetRead_: {
@@ -626,6 +1257,57 @@ export interface components {
             limit: number;
             /** Offset */
             offset: number;
+        };
+        /** ParameterRead */
+        ParameterRead: {
+            /** Name */
+            name: string;
+            /** Label */
+            label: string;
+            /** Kind */
+            kind: string;
+            /** Default */
+            default: number | string | boolean;
+            /** Minimum */
+            minimum: number | null;
+            /** Maximum */
+            maximum: number | null;
+            /** Step */
+            step: number | null;
+            /** Description */
+            description: string;
+        };
+        /** PauseConfig */
+        PauseConfig: {
+            /**
+             * Sentence Ms
+             * @default 350
+             */
+            sentence_ms: number;
+            /**
+             * Paragraph Ms
+             * @default 800
+             */
+            paragraph_ms: number;
+        };
+        /** PreviewRequest */
+        PreviewRequest: {
+            /** Text */
+            text: string;
+            /** Provider Id */
+            provider_id: string;
+            /** Voice */
+            voice: string;
+            /** Language */
+            language: string;
+            /** Parameters */
+            parameters?: {
+                [key: string]: unknown;
+            };
+            /** Project Id */
+            project_id?: string | null;
+            /** Voice Profile Id */
+            voice_profile_id?: string | null;
         };
         /** ProjectCreate */
         ProjectCreate: {
@@ -720,6 +1402,48 @@ export interface components {
             /** Workspace Name */
             workspace_name: string;
         };
+        /** ReplacementRead */
+        ReplacementRead: {
+            /** Display Start */
+            display_start: number;
+            /** Display End */
+            display_end: number;
+            /** Synthesis Start */
+            synthesis_start: number;
+            /** Synthesis End */
+            synthesis_end: number;
+            /** Term */
+            term: string;
+            /** Spoken */
+            spoken: string;
+            /** Phonetic */
+            phonetic: string | null;
+            /** Rule Id */
+            rule_id: string | null;
+        };
+        /** SegmentRead */
+        SegmentRead: {
+            /** Position */
+            position: number;
+            /** Paragraph Index */
+            paragraph_index: number;
+            /** Display Text */
+            display_text: string;
+            /** Synthesis Text */
+            synthesis_text: string;
+            /** Replacements */
+            replacements: {
+                [key: string]: unknown;
+            }[];
+            /** Start Seconds */
+            start_seconds: number | null;
+            /** Duration Seconds */
+            duration_seconds: number | null;
+            /** Inference Seconds */
+            inference_seconds: number | null;
+            /** From Cache */
+            from_cache: boolean;
+        };
         /** SessionResponse */
         SessionResponse: {
             user: components["schemas"]["CurrentUser"];
@@ -739,6 +1463,35 @@ export interface components {
             setup_required: boolean;
             /** Registration Open */
             registration_open: boolean;
+        };
+        /** TTSModelRead */
+        TTSModelRead: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Model Version */
+            model_version: string;
+            /** License */
+            license: string;
+            /** Available */
+            available: boolean;
+            /** Unavailable Reason */
+            unavailable_reason: string | null;
+            /** Capabilities */
+            capabilities: string[];
+            /** Languages */
+            languages: components["schemas"]["LanguageRead"][];
+            /** Voices */
+            voices: components["schemas"]["VoiceRead"][];
+            /** Parameters */
+            parameters: components["schemas"]["ParameterRead"][];
+            /** Sample Rate */
+            sample_rate: number;
+            /** Max Segment Chars */
+            max_segment_chars: number;
+            /** Expressive Tags */
+            expressive_tags: string[];
         };
         /** UsageSummary */
         UsageSummary: {
@@ -773,6 +1526,21 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** VoiceRead */
+        VoiceRead: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Languages */
+            languages: string[];
+            /** Gender */
+            gender: string | null;
+            /** Description */
+            description: string;
+            /** Synthetic */
+            synthetic: boolean;
         };
         /** WorkspaceSummary */
         WorkspaceSummary: {
@@ -1614,6 +2382,649 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsageSummary"];
+                };
+            };
+        };
+    };
+    list_models_api_v1_models_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelRead"][];
+                };
+            };
+        };
+    };
+    hardware_api_v1_models_hardware_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    capabilities_api_v1_models__model_id__capabilities_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    install_api_v1_models__model_id__install_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_api_v1_models__model_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    tts_models_api_v1_tts_models_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TTSModelRead"][];
+                };
+            };
+        };
+    };
+    generate_api_v1_tts_generate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GenerationAccepted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_api_v1_tts_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GenerationAccepted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_generations_api_v1_tts_generations_get: {
+        parameters: {
+            query?: {
+                project_id?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GenerationRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_generation_api_v1_tts_generations__generation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                generation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GenerationRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_dictionaries_api_v1_pronunciations_dictionaries_get: {
+        parameters: {
+            query?: {
+                project_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DictionaryRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_dictionary_api_v1_pronunciations_dictionaries_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DictionaryCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DictionaryRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dictionary_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dictionary_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DictionaryUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DictionaryRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__export_get: {
+        parameters: {
+            query?: {
+                format?: "json" | "csv";
+            };
+            header?: never;
+            path: {
+                dictionary_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__import_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dictionary_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_dictionary_api_v1_pronunciations_dictionaries__dictionary_id__import_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_entries_api_v1_pronunciations_get: {
+        parameters: {
+            query?: {
+                dictionary_id?: string | null;
+                search?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryRead"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_entry_api_v1_pronunciations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EntryCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_entry_api_v1_pronunciations__entry_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_entry_api_v1_pronunciations__entry_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EntryUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_api_v1_pronunciations_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NormalizationPreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NormalizationPreview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

@@ -32,7 +32,9 @@ describe("SignInForm", () => {
   it("shows the server error message on failed sign-in", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(
-        JSON.stringify({ error: { code: "unauthenticated", message: "Invalid email or password" } }),
+        JSON.stringify({
+          error: { code: "unauthenticated", message: "Invalid email or password" },
+        }),
         { status: 401, headers: { "Content-Type": "application/json" } },
       ),
     );

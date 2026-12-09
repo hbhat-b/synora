@@ -72,7 +72,7 @@ class EntryRead(EntryFields):
     updated_at: datetime
 
 
-class PreviewRequest(ApiModel):
+class NormalizationPreviewRequest(ApiModel):
     text: str = Field(min_length=1, max_length=5000)
     language: str = Field(default="en", max_length=16)
     project_id: uuid.UUID | None = None
@@ -89,7 +89,7 @@ class ReplacementRead(ApiModel):
     rule_id: str | None
 
 
-class PreviewResponse(ApiModel):
+class NormalizationPreview(ApiModel):
     display: str
     synthesis: str
     replacements: list[ReplacementRead]

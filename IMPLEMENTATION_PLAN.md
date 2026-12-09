@@ -46,11 +46,19 @@ executed and passing) · **Blocked**. "Real-model verified" is tracked separatel
 ## Phase 2 — Text-to-speech
 | Item | Status |
 |---|---|
-| TTS provider contract | Planned |
-| Kokoro provider (PyTorch on Linux, ONNX fallback) | Planned |
-| Maya remote runtime provider + runtime service | Planned |
-| Pronunciation engine and dictionaries | Planned |
-| Long-form segmentation, caching, selective regeneration | Planned |
+| TTS provider contract (capabilities, languages, voices, native parameters) | Tested |
+| Kokoro-82M provider (local weights only, CPU) | Tested — real inference verified (en-us, hi) |
+| Maya 2 Native runtime service + authenticated backend client | Implemented — Blocked locally (no NVIDIA GPU) |
+| Pronunciation engine (priority, whole-word, case, language scope, Indic boundaries, IPA) | Tested |
+| Lexicon dictionaries, entries, preview, JSON/CSV import-export, workspace isolation | Tested |
+| Segmentation (paragraphs, sentences, abbreviations, danda, long-sentence splitting) | Tested |
+| Long-form assembly (loudness, pauses, fades, peak limiting) | Tested via real generation |
+| Segment cache and selective regeneration | Tested — 2 of 4 segments reused after a one-paragraph edit |
+| WAV + MP3 outputs with validation and Synora metadata | Tested |
+| Model catalog, hardware detection, explicit install jobs with byte progress | Tested — Kokoro installed through the installer |
+| Text to Speech studio (script editor, inspector, progress, waveform, segments, regenerate, history) | Tested (Playwright, real model) |
+| Pronunciation Studio and Model Manager pages | Verified in browser |
+| Streaming playback endpoint (`/tts/stream`) | Planned — Kokoro is segment-based; Maya streaming requires the GPU runtime |
 
 ## Phases 3–9
 Speech-to-text, Voice Lab, Audio Studio, Video Studio, Intelligent Sync, advanced editing,

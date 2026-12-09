@@ -25,7 +25,9 @@ describe("buildUrl", () => {
 describe("apiRequest", () => {
   it("sends the CSRF header on unsafe methods", async () => {
     document.cookie = "synora_csrf=token-123";
-    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(jsonResponse(200, { ok: true }));
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(jsonResponse(200, { ok: true }));
     await apiRequest("/projects", { method: "POST", json: { name: "x" } });
     const init = fetchMock.mock.calls[0]?.[1];
     expect((init?.headers as Record<string, string>)["X-Synora-CSRF"]).toBe("token-123");
@@ -47,7 +49,9 @@ describe("apiRequest", () => {
   it("refreshes the session once after a 401 and retries", async () => {
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(jsonResponse(401, { error: { code: "unauthenticated", message: "x" } }))
+      .mockResolvedValueOnce(
+        jsonResponse(401, { error: { code: "unauthenticated", message: "x" } }),
+      )
       .mockResolvedValueOnce(jsonResponse(200, {}))
       .mockResolvedValueOnce(jsonResponse(200, { items: [] }));
     const result = await apiRequest<{ items: unknown[] }>("/projects");

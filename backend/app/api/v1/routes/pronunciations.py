@@ -17,8 +17,8 @@ from app.schemas.pronunciation import (
     EntryRead,
     EntryUpdate,
     ImportResult,
-    PreviewRequest,
-    PreviewResponse,
+    NormalizationPreviewRequest,
+    NormalizationPreview,
     ReplacementRead,
 )
 from app.services.audit import record_audit
@@ -161,11 +161,11 @@ def delete_entry(entry_id: uuid.UUID, principal: Deleter, db: DbSession) -> None
     db.commit()
 
 
-@router.post("/preview", response_model=PreviewResponse)
-def preview(payload: PreviewRequest, principal: Reader, db: DbSession) -> PreviewResponse:
+@router.post("/preview", response_model=NormalizationPreview)
+def preview(payload: NormalizationPreviewRequest, principal: Reader, db: DbSession) -> NormalizationPreview:
     rules = service.effective_rules(db, principal.workspace_id, payload.project_id)
     normalized = apply_rules(payload.text, rules, payload.language)
-    return PreviewResponse(
+    return NormalizationPreview(
         display=normalized.display,
         synthesis=normalized.synthesis,
         replacements=[ReplacementRead.model_validate(item) for item in normalized.replacements],

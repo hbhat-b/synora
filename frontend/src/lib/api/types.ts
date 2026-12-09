@@ -29,3 +29,17 @@ export const TERMINAL_JOB_STATUSES: ReadonlySet<string> = new Set([
   "failed",
   "cancelled",
 ]);
+
+export type TTSModel = Schemas["TTSModelRead"];
+export type TTSVoice = Schemas["VoiceRead"];
+export type TTSParameter = Schemas["ParameterRead"];
+export type GenerateRequest = Schemas["GenerateRequest"];
+export type TTSPreviewRequest = Schemas["PreviewRequest"];
+export type Generation = Schemas["GenerationRead"];
+export type GenerationAccepted = Schemas["GenerationAccepted"];
+export type GenerationSegment = Schemas["SegmentRead"];
+export type Dictionary = Schemas["DictionaryRead"];
+export type LexiconEntry = Schemas["EntryRead"];
+export type NormalizationPreview = Schemas["NormalizationPreview"];
+export type ImportResult = Schemas["ImportResult"];
+export type ModelInfo = Schemas["ModelRead"];

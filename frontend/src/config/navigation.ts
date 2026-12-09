@@ -72,8 +72,7 @@ export const NAVIGATION: NavSection[] = [
         label: "Text to Speech",
         href: "/voice",
         icon: Speech,
-        status: "planned",
-        phase: 2,
+        status: "available",
         description: "Synora Voice — narration generation",
       },
       {
@@ -96,8 +95,7 @@ export const NAVIGATION: NavSection[] = [
         label: "Pronunciation",
         href: "/lexicon",
         icon: BookA,
-        status: "planned",
-        phase: 2,
+        status: "available",
         description: "Synora Lexicon dictionaries",
       },
       {
@@ -141,8 +139,7 @@ export const NAVIGATION: NavSection[] = [
         label: "Model Manager",
         href: "/models",
         icon: Cpu,
-        status: "planned",
-        phase: 8,
+        status: "available",
         description: "Install and monitor models",
       },
       {
