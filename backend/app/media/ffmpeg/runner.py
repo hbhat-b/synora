@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import re
 import subprocess
+import tempfile
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -52,6 +53,7 @@ def run_ffmpeg(
     duration_seconds: float | None = None,
     on_progress: Callable[[float], None] | None = None,
     should_cancel: Callable[[], bool] | None = None,
+    cwd: Path | None = None,
 ) -> CommandResult:
     """Run FFmpeg with an explicit argument array; shell interpretation is never used."""
     settings = get_settings()
@@ -66,11 +68,11 @@ def run_ffmpeg(
     full = command + _validate_arguments(arguments)
     limit = timeout or settings.ffmpeg_timeout_seconds
     if on_progress is None and should_cancel is None:
-        return _execute(full, limit)
-    return _execute_with_progress(full, limit, duration_seconds, on_progress, should_cancel)
+        return _execute(full, limit, cwd)
+    return _execute_with_progress(full, limit, duration_seconds, on_progress, should_cancel, cwd)
 
 
-def _execute(command: list[str], timeout: int) -> CommandResult:
+def _execute(command: list[str], timeout: int, cwd: Path | None = None) -> CommandResult:
     started = time.perf_counter()
     try:
         completed = subprocess.run(
@@ -81,6 +83,7 @@ def _execute(command: list[str], timeout: int) -> CommandResult:
             check=False,
             encoding="utf-8",
             errors="replace",
+            cwd=cwd,
         )
     except subprocess.TimeoutExpired as error:
         raise MediaProcessingError(f"{Path(command[0]).name} timed out after {timeout}s") from error
@@ -101,34 +104,38 @@ def _execute_with_progress(
     duration: float | None,
     on_progress: Callable[[float], None] | None,
     should_cancel: Callable[[], bool] | None,
+    cwd: Path | None = None,
 ) -> CommandResult:
     started = time.perf_counter()
     full = [*command[:1], "-progress", "pipe:1", "-nostats", *command[1:]]
-    process = subprocess.Popen(
-        full,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    assert process.stdout is not None
-    try:
-        for line in process.stdout:
-            if should_cancel and should_cancel():
+    with tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as error_log:
+        process = subprocess.Popen(
+            full,
+            stdout=subprocess.PIPE,
+            stderr=error_log,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            cwd=cwd,
+        )
+        assert process.stdout is not None
+        try:
+            for line in process.stdout:
+                if should_cancel and should_cancel():
+                    process.kill()
+                    raise MediaProcessingError("cancelled")
+                if time.perf_counter() - started > timeout:
+                    process.kill()
+                    raise MediaProcessingError(f"ffmpeg timed out after {timeout}s")
+                match = PROGRESS_TIME.search(line)
+                if match and duration and on_progress:
+                    on_progress(min(1.0, int(match.group(1)) / 1_000_000 / duration))
+            code = process.wait(timeout=30)
+        finally:
+            if process.poll() is None:
                 process.kill()
-                raise MediaProcessingError("cancelled")
-            if time.perf_counter() - started > timeout:
-                process.kill()
-                raise MediaProcessingError(f"ffmpeg timed out after {timeout}s")
-            match = PROGRESS_TIME.search(line)
-            if match and duration and on_progress:
-                on_progress(min(1.0, int(match.group(1)) / 1_000_000 / duration))
-        stderr = process.stderr.read() if process.stderr else ""
-        code = process.wait(timeout=30)
-    finally:
-        if process.poll() is None:
-            process.kill()
+        error_log.seek(0)
+        stderr = error_log.read()
     if code != 0:
         raise MediaProcessingError(f"ffmpeg exited with {code}", stderr[-2000:])
     return CommandResult("", stderr, time.perf_counter() - started)

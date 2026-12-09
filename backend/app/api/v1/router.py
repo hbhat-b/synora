@@ -12,6 +12,8 @@ from app.api.v1.routes import (
     projects,
     pronunciations,
     stt,
+    subtitles,
+    timelines,
     tts,
     usage,
     voices,
@@ -31,5 +33,7 @@ for module in (
     pronunciations,
     stt,
     voices,
+    timelines,
+    subtitles,
 ):
     api_router.include_router(module.router)
