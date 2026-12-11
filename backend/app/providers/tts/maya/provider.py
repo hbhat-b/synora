@@ -24,7 +24,7 @@ from app.providers.tts.base import (
 )
 
 logger = logging.getLogger("synora.tts.maya")
-INFO_TTL_SECONDS = 60.0
+FAILURE_TTL_SECONDS = 60.0
 
 
 class MayaRuntimeProvider:
@@ -45,6 +45,7 @@ class MayaRuntimeProvider:
         self.token = token if token is not None else settings.maya_runtime_token.get_secret_value()
         self.timeout = settings.runtime_timeout_seconds
         self.transport = transport
+        self.info_ttl = float(settings.maya_info_cache_seconds)
         self._info: ProviderInfo | None = None
         self._info_at = 0.0
 
@@ -77,15 +78,19 @@ class MayaRuntimeProvider:
                 "No Maya runtime configured. Maya requires an NVIDIA GPU; "
                 "set SYNORA_MAYA_RUNTIME_URL."
             )
-        if self._info and time.monotonic() - self._info_at < INFO_TTL_SECONDS:
-            return self._info
+        if self._info is not None:
+            ttl = self.info_ttl if self._info.available else FAILURE_TTL_SECONDS
+            if time.monotonic() - self._info_at < ttl:
+                return self._info
         try:
             with self._client() as client:
                 response = client.get("/v1/info")
                 response.raise_for_status()
                 payload: dict[str, Any] = response.json()
         except httpx.HTTPError as error:
-            return self._unavailable(f"Maya runtime unreachable: {type(error).__name__}")
+            failed = self._unavailable(f"Maya runtime unreachable: {type(error).__name__}")
+            self._info, self._info_at = failed, time.monotonic()
+            return failed
         info = self._unavailable("")
         info.available = True
         info.unavailable_reason = None

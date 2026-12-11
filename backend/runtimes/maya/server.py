@@ -63,7 +63,8 @@ def health() -> dict[str, Any]:
 
 @app.get("/v1/info", dependencies=[Depends(require_token)])
 def info() -> dict[str, Any]:
-    tts = engine()
+    """Describe languages and voices without loading the model, so listing stays cheap."""
+    tts = _state.get("tts")
     builtin = {voice["id"].lower() for voice in VOICE_TABLE}
     registered = [
         name for name in (getattr(tts, "voices", None) or []) if name.lower() not in builtin

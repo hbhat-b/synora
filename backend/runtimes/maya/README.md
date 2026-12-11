@@ -22,8 +22,8 @@ For a privately hosted remote GPU server, expose the runtime only through TLS (r
 keep the token secret. The runtime rejects requests without the bearer token.
 
 ## Cloud deployment
-Step-by-step guides with scripts: `docs/deployment/maya-gpu-aws.md` and
-`docs/deployment/maya-gpu-azure.md` (scripts in `infrastructure/deployment/maya/`).
+Step-by-step guides with scripts: `docs/deployment/maya-gpu-modal.md` (serverless),
+`docs/deployment/maya-gpu-aws.md` and `docs/deployment/maya-gpu-azure.md` (scripts in `infrastructure/deployment/maya/`).
 
 ## API
 | Method | Path | Purpose |

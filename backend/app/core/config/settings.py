@@ -81,6 +81,7 @@ class Settings(BaseSettings):
 
     maya_runtime_url: str = ""
     maya_runtime_token: SecretStr = SecretStr("")
+    maya_info_cache_seconds: int = 3600
     alignment_runtime_url: str = ""
     alignment_runtime_token: SecretStr = SecretStr("")
     runtime_timeout_seconds: int = 600
